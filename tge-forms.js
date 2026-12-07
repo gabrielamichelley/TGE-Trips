@@ -127,6 +127,21 @@
     });
   }
 
-  function start() { bindForms(); setTimeout(flush, 2500); }
+  // Bot trap: an invisible field real visitors never see. If it gets filled, the server blocks the signup.
+  function addBotTraps() {
+    Array.prototype.forEach.call(document.querySelectorAll('form'), function (form) {
+      if (!form.querySelector('[name="email"]') || form.querySelector('[name="_hp"]')) return;
+      var trap = document.createElement('input');
+      trap.type = 'text';
+      trap.name = '_hp';
+      trap.tabIndex = -1;
+      trap.autocomplete = 'off';
+      trap.setAttribute('aria-hidden', 'true');
+      trap.style.cssText = 'position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;';
+      form.appendChild(trap);
+    });
+  }
+
+  function start() { addBotTraps(); bindForms(); setTimeout(flush, 2500); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

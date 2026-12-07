@@ -5,6 +5,7 @@
  * Travel Identity quiz) + WeTravel notification emails all land here.
  *
  *  doPost (website)  -> saves the signup instantly and replies (fast for the visitor)
+ *                       Spam goes to the "Blocked Spam" tab only (no CRM, email or Sender)
  *  scanWeTravel      -> every 5 min: reads WeTravel emails in Gmail (brochure downloads,
  *                       abandoned checkouts, new bookings) and saves them the same way
  *  processQueue      -> every 1 min: for each new signup
@@ -29,6 +30,7 @@ var SIGNUPS_TAB    = 'Website Signups';
 var SETTINGS_TAB   = 'Form Settings';
 var LEADS_TAB      = 'Leads';
 var BOOKED_TAB     = 'Booked guests';
+var SPAM_TAB       = 'Blocked Spam';
 var SENDER_API     = 'https://api.sender.net/v2';
 var ALL_LEADS_GROUP = 'TGE Leads (all)';
 var DEFAULT_NOTIFY = 'thatgirlexperiences@gmail.com';
@@ -81,6 +83,12 @@ function doPost(e) {
   var p = (e && e.parameter) || {};
   var ajax = p._ajax === '1';
   try {
+    var spam = spamReason_(p);
+    if (spam) {                                   // reply as normal so bots don't learn they were blocked
+      logSpam_(p, spam);
+      if (ajax) return json_({ ok: true });
+      return thanksPage_('https://thatgirlexperiences.com');
+    }
     var r = capture_(p);
     if (ajax) return json_({ ok: true, duplicate: !!r.duplicate });
     return thanksPage_(p._next || 'https://thatgirlexperiences.com');
@@ -117,6 +125,48 @@ function capture_(p) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* =================================================================
+   SPAM FILTER  (website posts only; WeTravel emails don't pass through here)
+   Blocked entries are kept in the "Blocked Spam" tab, so nothing is lost.
+   ================================================================= */
+
+/** Returns why a website submission looks like spam, or '' if it looks genuine. */
+function spamReason_(p) {
+  if (clean_(p._hp)) return 'Hidden bot-trap field was filled';
+  // Every real website form sends the page it was filled in on. Bots post straight to this script.
+  if (!/^https:\/\/(www\.)?thatgirlexperiences\.com([\/?#]|$)/i.test(clean_(p._page))) return 'Not sent from thatgirlexperiences.com';
+  if (/^wetravel-/i.test(clean_(p.form_id))) return 'Pretending to be a WeTravel email';
+  var name = clean_(p.name) || [clean_(p.first_name), clean_(p.last_name)].join(' ').trim();
+  var message = clean_(p.message) || clean_(p.preferences);
+  if (/@merepost\.com$/i.test(clean_(p.email))) return 'Known spam email domain';
+  if (name.length > 80 || /https?:\/\/|www\.|<[a-z\/]/i.test(name)) return 'Link or code in the name';
+  if (/<a\s|<\/a>|\[url[=\]]/i.test(message)) return 'Link code in the message';
+  if (/[\u0400-\u04FF]/.test(name + message)) return 'Cyrillic text';
+  if (/^=/.test(name) || /^=/.test(message)) return 'Spreadsheet formula';
+  return '';
+}
+
+function logSpam_(p, reason) {
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var sh = ss.getSheetByName(SPAM_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(SPAM_TAB);
+    sh.getRange(1, 1, 1, 7).setValues([['Received', 'Why Blocked', 'Form', 'Page', 'Name', 'Email', 'Message']]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  var text = function (v) { var s = clean_(v).slice(0, 500); return /^[=+\-@]/.test(s) ? "'" + s : s; };  // never a formula
+  sh.appendRow([new Date(), reason, text(p.form_id), text(p._page),
+    text(p.name || [p.first_name, p.last_name].join(' ')), text(p.email), text(p.message || p.preferences)]);
+}
+
+function spamCountToday_(today) {
+  var sh = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SPAM_TAB);
+  if (!sh || sh.getLastRow() < 2) return 0;
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().filter(function (r) {
+    return r[0] instanceof Date && Utilities.formatDate(r[0], TZ, 'yyyy-MM-dd') === today;
+  }).length;
 }
 
 /* =================================================================
@@ -255,6 +305,7 @@ function dailySummary() {
 
   var dateTxt = Utilities.formatDate(new Date(), TZ, 'EEEE d MMMM');
   var summary = Object.keys(counts).map(function (k) { return esc_(k) + ': <b>' + counts[k] + '</b>'; }).join('<br>');
+  var blocked = spamCountToday_(today);
   var html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">' +
     '<h2 style="font-family:Georgia,serif;font-weight:normal">Today\'s Leads — ' + dateTxt + '</h2>' +
     (order.length
@@ -263,6 +314,8 @@ function dailySummary() {
         '<tr style="background:#f3ede3;text-align:left"><th>Lead</th><th>Source / Point of Entry</th><th>Trip</th><th>Status</th><th>Contacted So Far</th></tr>' +
         body + '</table>'
       : '<p>No new leads today.</p>') +
+    (blocked ? '<p style="color:#777;font-size:12px">' + blocked + ' spam submission' + (blocked > 1 ? 's' : '') +
+      ' blocked today (see the "' + SPAM_TAB + '" tab).</p>' : '') +
     '<p style="color:#777;font-size:12px;margin-top:16px"><a href="' + SHEET_URL + '">Open the TGE Lead List</a></p></div>';
   MailApp.sendEmail({ to: notifyTo_(), name: 'TGE Website', subject: '📋 TGE daily leads — ' + dateTxt + ' (' + order.length + ')', htmlBody: html });
 }

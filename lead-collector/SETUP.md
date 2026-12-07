@@ -60,3 +60,10 @@ Every website lead is also added to **TGE Leads (all)**, your master list for ca
 4. Optional: run `testDailySummary` to get today's summary straight away.
 
 Script properties you can add (optional): `NOTIFY_EMAIL` (default thatgirlexperiences@gmail.com), `NOTIFY_EACH` = `No` to stop the per-lead emails.
+
+## Updating to v3 (spam filter)
+Merging on GitHub updates the website only. The filter itself lives in Apps Script:
+1. Apps Script → paste the new `lead-collector/Code.gs` over the old one → **Save**.
+2. **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy.** The URL stays the same.
+
+No need to run `setup` again. Blocked submissions are listed in a **Blocked Spam** tab (created on the first one) with no CRM row, email or Sender signup. If a real person ever lands there, add her to the Leads tab by hand.
