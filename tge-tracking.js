@@ -1,6 +1,16 @@
 /* =====================================================================
    TGE TRACKING — one shared file for every page (homepage + trip pages)
-   Meta Pixel + TikTok + Microsoft Clarity events, all in one place.
+   Meta Pixel + TikTok + Microsoft Clarity + ChatGPT (OpenAI Ads) events, all in one place.
+
+   ChatGPT Ads (OpenAI pixel GMpv6vdwPP2vMs6jrkPCXU, data source "TGE Website Pixel"):
+   - order_created       = booking/purchase confirmed inside the WeTravel pop-up (real amount)
+   - checkout_started    = first Book Now click (opens the WeTravel checkout)
+   - lead_created        = ANY lead: VIP pop-up, register-interest / contact forms, quiz, WeTravel inquiry
+   - custom vip_signup   = VIP / mailing-list pop-up sign-ups only
+   - custom checkout_engaged   = she started typing/clicking inside the WeTravel checkout
+   - custom checkout_abandoned = she engaged with the checkout but closed/left without booking
+   - custom brochure_download  = brochure button clicked
+   - page_viewed (every page) + contents_viewed (trip pages) for reporting
 
    What it does
    - Tags every Clarity recording with trip, ad campaign/ad ID, source,
@@ -79,6 +89,50 @@
   function cTag(k, v) { if (v === undefined || v === null || v === '') return; clarity('set', k, String(v).slice(0, 255)); log('clarity tag', k, v); }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
+  /* ---------- ChatGPT Ads (OpenAI) Measurement Pixel ----------
+     Loader + init exactly as given in OpenAI Ads Manager (Conversions > Data sources). */
+  var OAI_PIXEL = 'GMpv6vdwPP2vMs6jrkPCXU';
+  !function (w, d, s, u) {
+    if (w.oaiq) return;
+    var q = function () { q.q.push(arguments); };
+    q.q = []; w.oaiq = q;
+    var j = d.createElement(s); j.async = 1; j.src = u;
+    var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(j, f);
+  }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+  try { window.oaiq('init', DEBUG ? { pixelId: OAI_PIXEL, debug: true } : { pixelId: OAI_PIXEL }); } catch (e) {}
+
+  /* OpenAI amounts are whole numbers in cents: $1,999.00 -> 199900 */
+  function cents(v) { var n = Math.round((Number(v) || 0) * 100); return n > 0 ? n : 0; }
+  function oaiContents(id, name, value, cur) {
+    var d = { type: 'contents' };
+    if (id || name) {
+      var item = { id: String(id || ''), name: name || '', content_type: 'product', quantity: 1 };
+      if (cents(value)) { item.amount = cents(value); item.currency = cur || 'USD'; }
+      d.contents = [item];
+    }
+    if (cents(value)) { d.amount = cents(value); d.currency = cur || 'USD'; }
+    return d;
+  }
+  function oai(eventName, data, opts) {
+    try { if (opts) window.oaiq('measure', eventName, data, opts); else window.oaiq('measure', eventName, data); log('openai', eventName, data, opts || ''); } catch (e) {}
+  }
+  function oaiCustom(name, eventId) {
+    var o = { custom_event_name: name }; if (eventId) o.event_id = eventId;
+    oai('custom', { type: 'custom' }, o);
+  }
+  /* Hashed email for better ChatGPT match rates (OpenAI wants SHA-256 of trimmed + lowercased email).
+     Resolves within ~0.8s even if hashing is unavailable, so events are never held back. */
+  function oaiIdentify(em) {
+    em = String(em || '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || !(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.resolve();
+    var hashed = crypto.subtle.digest('SHA-256', new TextEncoder().encode(em)).then(function (buf) {
+      var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      try { window.oaiq('init', { pixelId: OAI_PIXEL, user: { email_sha256: hex } }); } catch (e) {}
+    }).catch(function () {});
+    return Promise.race([hashed, new Promise(function (r) { setTimeout(r, 800); })]);
+  }
+  oai('page_viewed', { type: 'contents' });
+
   /* Clarity loads async — make sure calls queue even before it arrives */
   window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
 
@@ -115,6 +169,7 @@
   if (trip) {
     fb('track', 'ViewContent', tripData());
     tt('ViewContent', ttData(trip.id, trip.name, trip.value));
+    oai('contents_viewed', oaiContents(trip.id, trip.name, trip.value));
   }
 
   /* ---------- Click tracking (one delegated listener) ---------- */
@@ -142,6 +197,7 @@
         tt('InitiateCheckout', ttData(trip && trip.id, trip && trip.name, trip && trip.value));
         gads(GADS.checkoutLabel, { value: trip && trip.value ? trip.value : 0, currency: 'USD' });
         gev('begin_checkout', { value: trip && trip.value ? trip.value : 0, currency: 'USD', items: gItems(trip && trip.id, trip && trip.name, trip && trip.value) });
+        oai('checkout_started', oaiContents(trip && trip.id, trip ? trip.name : 'Group Trip', trip && trip.value));
       } else {
         fb('trackCustom', 'BookNowRepeatClick', { clicks: bookClicks, content_name: trip ? trip.name : '' });
       }
@@ -151,6 +207,7 @@
     if (t.closest('.wtrvl-download_brochure_button')) {
       cEvent('brochure_click');
       fb('trackCustom', 'BrochureClick', tripData());
+      oaiCustom('brochure_download');
       return;
     }
 
@@ -174,6 +231,9 @@
      whether the visitor taps inside it, if it loads a new step, and how
      long it stays open before they close it. */
   var co = null; // current checkout session
+  var oaiEngagedSent = false, oaiAbandonSent = false;
+  /* ChatGPT: once per page view, when she starts interacting with / filling in the WeTravel checkout */
+  function oaiEngaged() { if (oaiEngagedSent) return; oaiEngagedSent = true; oaiCustom('checkout_engaged'); }
   function bucket(s) { return s < 10 ? '0-10s' : s < 30 ? '10-30s' : s < 60 ? '30-60s' : s < 180 ? '1-3min' : s < 600 ? '3-10min' : '10min+'; }
 
   function onCheckoutOpen(iframe) {
@@ -197,6 +257,8 @@
     cTag('checkout_time', bucket(secs));
     cTag('checkout_engaged', co.engaged ? 'yes' : 'no');
     fb('trackCustom', 'CheckoutClosed', tripData({ seconds_open: secs, engaged: co.engaged ? 1 : 0 }));
+    /* ChatGPT: she started filling in the checkout but closed it / left without booking */
+    if (co.engaged && !purchaseSent && !oaiAbandonSent) { oaiAbandonSent = true; oaiCustom('checkout_abandoned'); }
     log('checkout closed after', secs, 's engaged:', co.engaged);
     co = null;
   }
@@ -213,6 +275,7 @@
         cEvent('checkout_interacted');
         fb('trackCustom', 'CheckoutEngaged', tripData());
         tt('AddToCart', ttData(trip && trip.id, trip && trip.name, trip && trip.value));
+        oaiEngaged();
         log('checkout engaged');
       }
     }, 0);
@@ -291,10 +354,13 @@
       tt('SubmitForm', ttData(trip && trip.id, d.trip_title || (trip && trip.name), 0));
       gads(GADS.leadLabel);
       gev('generate_lead', { lead_source: 'WeTravel inquiry' });
+      oaiIdentify(em).then(function () { oai('lead_created', { type: 'customer_action' }); });
       return;
     }
     var isPurchase = /^(booking|payment|order|checkout|purchase)(confirmed|completed|complete|success|succeeded|successful|paid)$/.test(n) || n === 'purchase' || n === 'bookingcreated';
     if (!isPurchase) {
+      /* Any checkout step message (traveler info / add-ons / payment) = she is filling in the checkout */
+      if (/(payment|traveler|traveller|participant|addon|insurance|step)/.test(n)) { if (em) oaiIdentify(em); oaiEngaged(); }
       /* Checkout step messages (traveler info / add-ons / payment) - if WeTravel sends them */
       if (/payment/.test(n) && !stepSent.pay) {
         stepSent.pay = 1; matchUser(em);
@@ -332,9 +398,45 @@
     tt('CompletePayment', Object.assign(ttData(tid, tname, val, cur), { event_id: eid }));
     gads(GADS.purchaseLabel, { value: val, currency: cur, transaction_id: eid });
     gev('purchase', { transaction_id: eid, value: val, currency: cur, items: gItems(tid, tname, val) });
+    /* ChatGPT Ads: the booking (what the campaigns optimise for). Same event ID as Meta, so it can never count twice. */
+    var oaiOrder = oaiContents(tid, tname, val, cur);
+    if (oaiOrder.contents) oaiOrder.contents[0].quantity = Number(d.travelers || d.participants || d.quantity) || 1;
+    if (oaiOrder.contents && oaiOrder.contents[0].amount) oaiOrder.contents[0].amount = Math.round(oaiOrder.contents[0].amount / oaiOrder.contents[0].quantity);
+    oaiIdentify(em).then(function () { oai('order_created', oaiOrder, { event_id: eid }); });
     ls('tge_last_purchase', JSON.stringify({ at: new Date().toISOString(), trip: tname, value: val, currency: cur, id: eid, meta: !!window.fbq, google: !!window.gtag }));
     if (window.console) console.info('[TGE] Purchase sent to Meta + Google Ads + TikTok:', tname, val, cur, eid);
   });
+
+  /* ---------- ChatGPT Ads: every lead goes through window.tgeSendLead (tge-forms.js) ----------
+     VIP pop-ups, register-interest forms, contact forms and the quiz all call it, so wrapping it
+     here catches every email sign-up exactly once, and only after it was actually saved. */
+  function wrapLeadSender() {
+    var orig = window.tgeSendLead;
+    if (typeof orig !== 'function' || orig.__tgeOai) return;
+    var wrapped = function (data, formId) {
+      var p = orig.apply(this, arguments);
+      try {
+        var em = '';
+        try { em = data && data.get ? (data.get('email') || '') : (data && data.email) || ''; } catch (x) {}
+        var id = String(formId || 'form');
+        Promise.resolve(p).then(function (r) {
+          if (r && r.ok === false) return;
+          var eid = 'lead_' + id + '_' + Date.now();
+          oaiIdentify(em).then(function () {
+            oai('lead_created', { type: 'customer_action' }, { event_id: eid });
+            if (/popup/i.test(id)) oaiCustom('vip_signup', 'vip_' + eid);
+          });
+        }).catch(function () {});
+      } catch (e) {}
+      return p;
+    };
+    wrapped.__tgeOai = true;
+    window.tgeSendLead = wrapped;
+    log('openai lead hook ready');
+  }
+  wrapLeadSender();
+  document.addEventListener('DOMContentLoaded', wrapLeadSender);
+  window.addEventListener('load', wrapLeadSender);
 
   /* ---------- Forms: link the recording to the person ---------- */
   document.addEventListener('submit', function (e) {
