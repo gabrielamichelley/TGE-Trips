@@ -344,7 +344,7 @@
     cTag('wt_last_message', type);
     var em = pickEmail(d);
 
-    if (n === 'booknowclicked') {
+    if (n === 'booknowclicked' || n === 'wtrvlbooknowclicked') {
       fb('trackCustom', 'Book Now Button Click', { source: d.source, content_name: d.trip_title || (trip && trip.name) });
       return;
     }
@@ -357,7 +357,10 @@
       oaiIdentify(em).then(function () { oai('lead_created', { type: 'customer_action' }); });
       return;
     }
-    var isPurchase = /^(booking|payment|order|checkout|purchase)(confirmed|completed|complete|success|succeeded|successful|paid)$/.test(n) || n === 'purchase' || n === 'bookingcreated';
+    /* ONLY WeTravel's official confirmed-booking message counts as a booking (paid/confirmed checkout).
+       Book Now clicks, checkout steps, closed/abandoned checkouts and inquiries never do.
+       NOTE: WeTravel only sends this when "Use advanced web analytics" is ON (WeTravel Pro). */
+    var isPurchase = n === 'bookingconfirmed' || n === 'wtrvlbookingconfirmed';
     if (!isPurchase) {
       /* Any checkout step message (traveler info / add-ons / payment) = she is filling in the checkout */
       if (/(payment|traveler|traveller|participant|addon|insurance|step)/.test(n)) { if (em) oaiIdentify(em); oaiEngaged(); }
