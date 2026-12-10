@@ -275,6 +275,7 @@
         cEvent('checkout_interacted');
         fb('trackCustom', 'CheckoutEngaged', tripData());
         tt('AddToCart', ttData(trip && trip.id, trip && trip.name, trip && trip.value));
+        gev('checkout_engaged', { value: trip && trip.value ? trip.value : 0, currency: 'USD', trip: trip ? trip.name : '' });
         oaiEngaged();
         log('checkout engaged');
       }
@@ -359,7 +360,7 @@
     }
     /* ONLY WeTravel's official confirmed-booking message counts as a booking (paid/confirmed checkout).
        Book Now clicks, checkout steps, closed/abandoned checkouts and inquiries never do.
-       NOTE: WeTravel only sends this when "Use advanced web analytics" is ON (WeTravel Pro). */
+       WeTravel sends it after every real booking (verified against the Booked guests sheet, Dec 2026). */
     var isPurchase = n === 'bookingconfirmed' || n === 'wtrvlbookingconfirmed';
     if (!isPurchase) {
       /* Any checkout step message (traveler info / add-ons / payment) = she is filling in the checkout */
