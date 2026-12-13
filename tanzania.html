@@ -151,6 +151,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   .wl-field label, .wl-legend { display: block; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--text-dark); margin-bottom: .45rem; }
   .wl-opt { font-weight: 400; letter-spacing: .05em; text-transform: none; color: var(--text-light); }
   .wl-input { width: 100%; padding: .9rem 1rem; border: 1px solid rgba(201,169,110,.5); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--cream); color: var(--text-dark); }
+  .wl-select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #A8864A 50%), linear-gradient(135deg, #A8864A 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 2.6rem; }
   .wl-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,169,110,.2); }
   fieldset { border: none; }
   .wl-year { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; margin: .4rem 0 .5rem; color: var(--savanna); }
@@ -457,6 +458,15 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
         <p class="wl-err" id="tzDatesErr">Please pick at least one month, or "I'm Flexible".</p>
       </fieldset>
 
+      <div class="wl-field"><label for="tzBudget">Your Budget for the 8-Day Safari <span class="wl-opt">(USD, excl. flights)</span></label>
+        <select id="tzBudget" class="wl-input wl-select" name="budget">
+          <option value="" selected disabled>Choose your budget</option>
+          <option value="$2000 - $2500 (budget classic trip)">$2,000 - $2,500 (Budget Classic Trip)</option>
+          <option value="$2500 - $3000 (4 stars or above)">$2,500 - $3,000 (4 Stars or Above)</option>
+          <option value="$3000 - $4000 (luxury trip)">$3,000 - $4,000 (Luxury Trip)</option>
+        </select>
+      </div>
+
       <fieldset>
         <legend class="wl-legend">Would You Add Zanzibar Beach Days After the Safari?</legend>
         <div class="chips">
@@ -548,6 +558,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
     }
     function summary() {
       msg.value = 'Preferred dates: ' + (picked('preferred_dates').join(', ') || '-') +
+        ' | Budget: ' + (form.elements['budget'].value || '-') +
         ' | Zanzibar add-on: ' + (picked('zanzibar_addon')[0] || '-') +
         ' | Travelling: ' + (picked('travelling')[0] || '-') +
         ' | Country: ' + ((form.elements['country'].value || '').trim() || '-');
