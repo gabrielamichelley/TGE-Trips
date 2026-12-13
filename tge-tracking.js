@@ -4,7 +4,9 @@
 
    ChatGPT Ads (OpenAI pixel GMpv6vdwPP2vMs6jrkPCXU, data source "TGE Website Pixel"):
    - order_created       = booking/purchase confirmed inside the WeTravel pop-up (real amount)
-   - checkout_started    = first Book Now click (opens the WeTravel checkout)
+   - checkout_started    = she actually started the WeTravel checkout (tapped/typed inside it, or it
+                           moved to a traveller/payment step). A Book Now click alone does NOT count.
+   - custom book_now_click = Book Now clicked (only opens the WeTravel pop-up)
    - lead_created        = ANY lead: VIP pop-up, register-interest / contact forms, quiz, WeTravel inquiry
    - custom vip_signup   = VIP / mailing-list pop-up sign-ups only
    - custom checkout_engaged   = she started typing/clicking inside the WeTravel checkout
@@ -197,7 +199,8 @@
         tt('InitiateCheckout', ttData(trip && trip.id, trip && trip.name, trip && trip.value));
         gads(GADS.checkoutLabel, { value: trip && trip.value ? trip.value : 0, currency: 'USD' });
         gev('begin_checkout', { value: trip && trip.value ? trip.value : 0, currency: 'USD', items: gItems(trip && trip.id, trip && trip.name, trip && trip.value) });
-        oai('checkout_started', oaiContents(trip && trip.id, trip ? trip.name : 'Group Trip', trip && trip.value));
+        /* ChatGPT: a Book Now click only opens the pop-up, so it is a custom event, not checkout_started */
+        oaiCustom('book_now_click');
       } else {
         fb('trackCustom', 'BookNowRepeatClick', { clicks: bookClicks, content_name: trip ? trip.name : '' });
       }
@@ -233,7 +236,11 @@
   var co = null; // current checkout session
   var oaiEngagedSent = false, oaiAbandonSent = false;
   /* ChatGPT: once per page view, when she starts interacting with / filling in the WeTravel checkout */
-  function oaiEngaged() { if (oaiEngagedSent) return; oaiEngagedSent = true; oaiCustom('checkout_engaged'); }
+  function oaiEngaged() {
+    if (oaiEngagedSent) return; oaiEngagedSent = true;
+    oai('checkout_started', oaiContents(trip && trip.id, trip ? trip.name : 'Group Trip', trip && trip.value));
+    oaiCustom('checkout_engaged');
+  }
   function bucket(s) { return s < 10 ? '0-10s' : s < 30 ? '10-30s' : s < 60 ? '30-60s' : s < 180 ? '1-3min' : s < 600 ? '3-10min' : '10min+'; }
 
   function onCheckoutOpen(iframe) {
