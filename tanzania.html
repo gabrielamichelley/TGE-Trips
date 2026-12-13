@@ -232,6 +232,41 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
     .hero-detail-value { font-size: 1.3rem; }
     .wl-card { padding: 2rem 1.25rem; }
   }
+
+  .route-card { max-width: 980px; margin: 0 auto 3rem; background: var(--white); border-radius: 24px; padding: 2rem 1.5rem 1.6rem; box-shadow: 0 10px 34px rgba(107,58,46,.08); }
+  .route-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 600; text-align: center; margin-bottom: 1.2rem; }
+  .route-title em { color: var(--savanna); }
+  .route-map { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 22px; }
+  .route-svg { display: block; width: 100%; min-width: 560px; height: auto; font-family: 'Jost', sans-serif; }
+  .rm-park { fill: #E9D9B4; stroke: #D9C08A; stroke-width: 1.5; stroke-dasharray: 4 5; }
+  .rm-park2 { fill: #DCE3BE; stroke: #B9C48A; }
+  .rm-crater { fill: #C9D6A0; stroke: #9FAE6E; stroke-width: 2; }
+  .rm-lake { fill: #BFD9DE; stroke: #97C1C8; stroke-width: 1.5; }
+  .rm-region { font-size: 15px; letter-spacing: .32em; fill: #A8864A; opacity: .75; font-weight: 500; }
+  .rm-water { font-size: 14px; font-style: italic; fill: #5E8F97; text-anchor: end; }
+  .rm-mtn { fill: #C4A88A; }
+  .rm-snow { fill: #FFFFFF; }
+  .rm-mtn-label { font-size: 14px; fill: #6B3A2E; text-anchor: middle; font-style: italic; }
+  .rm-route { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .rm-out { stroke: #B8763A; }
+  .rm-back { stroke: #C97B84; stroke-dasharray: 10 8; }
+  .rm-pin circle { fill: #1C2B2D; stroke: #FFFFFF; stroke-width: 3; }
+  .rm-pin text { fill: #FFFFFF; font-size: 14px; font-weight: 600; text-anchor: middle; }
+  .rm-label { font-size: 17px; font-weight: 500; fill: #1C2B2D; }
+  .rm-halo { fill: #F6EBD9; stroke: #F6EBD9; stroke-width: 6px; stroke-linejoin: round; }
+  .rm-north path { fill: #A8864A; }
+  .rm-north text { font-size: 14px; font-weight: 600; fill: #A8864A; text-anchor: middle; }
+  .route-key { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.6rem; margin: 1.1rem 0 1.3rem; font-size: .85rem; color: var(--text-light); }
+  .route-key span { display: inline-flex; align-items: center; gap: .5rem; }
+  .route-key i { display: inline-block; width: 30px; height: 0; border-top: 4px solid var(--savanna); border-radius: 4px; }
+  .route-key i.rk-back { border-top: 4px dashed var(--rose); }
+  .route-stops { list-style: none; counter-reset: rs; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem 1.6rem; max-width: 760px; margin: 0 auto; }
+  .route-stops li { counter-increment: rs; display: flex; align-items: baseline; gap: .6rem; padding: .45rem 0; border-bottom: 1px solid var(--sand); font-size: .92rem; }
+  .route-stops li::before { content: counter(rs); flex: 0 0 auto; width: 1.6rem; height: 1.6rem; line-height: 1.6rem; text-align: center; border-radius: 50%; background: var(--cream-warm); color: var(--savanna); font-size: .75rem; font-weight: 600; }
+  .rs-place { flex: 1; }
+  .rs-day { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); white-space: nowrap; }
+  .route-note { text-align: center; font-size: .78rem; color: var(--text-light); margin-top: 1rem; }
+  @media (max-width: 640px) { .route-card { padding: 1.5rem 1rem 1.3rem; } .route-stops { grid-template-columns: 1fr; } }
 </style>
 <script src="tge-forms.js?v=20261208a"></script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -320,6 +355,30 @@ Throughout the journey, you will enjoy private game drives, your local professio
   <div class="eyebrow reveal">Itinerary</div>
   <h2 class="section-title reveal">Eight Days on <em>Safari</em></h2>
   <p class="section-intro reveal">Your day-by-day safari, from Kilimanjaro and back. Final details may change slightly before launch.</p>
+  <div class="route-card reveal" id="route">
+    <h3 class="route-title">Your Safari <em>Route</em></h3>
+    <div class="route-map">
+      <svg class="route-svg" viewBox="0 0 940 616" role="img" aria-labelledby="tzMapTitle tzMapDesc" xmlns="http://www.w3.org/2000/svg"><title id="tzMapTitle">Map of the Tanzania safari route</title><desc id="tzMapDesc">The route goes from Kilimanjaro International Airport to Arusha, Tarangire National Park, Mto wa Mbu, Karatu, the Ngorongoro Conservation Area, Serengeti National Park and the Central Serengeti, then back through the Ngorongoro Highlands, Ngorongoro Crater, Mto wa Mbu, Lake Manyara National Park and Arusha to Kilimanjaro International Airport.</desc><rect x="0" y="0" width="940" height="616" rx="22" fill="#F6EBD9"/><polygon class="rm-park" points="20.0,20.0 260.0,20.0 281.0,125.0 221.0,236.0 155.0,314.0 20.0,275.0"/><polygon class="rm-park rm-park2" points="170.0,176.0 320.0,146.0 425.0,245.0 389.0,359.0 290.0,386.0 170.0,314.0"/><polygon class="rm-park" points="419.0,476.0 521.0,500.0 545.0,596.0 410.0,596.0"/><ellipse class="rm-crater" cx="335.0" cy="314.0" rx="26" ry="22"/><ellipse class="rm-lake" cx="404.0" cy="476.0" rx="20" ry="62" transform="rotate(8 404.0 476.0)"/><text class="rm-region" x="191.0" y="194.0">NGORONGORO</text><text class="rm-region" x="437.0" y="572.0">TARANGIRE</text><text class="rm-water" x="377.0" y="518.0">Lake Manyara</text><polygon class="rm-mtn" points="837.0,300.5 863.0,261.5 889.0,300.5"/><polygon class="rm-snow" points="854.42,274.5 863.0,261.5 871.58,274.5"/><text class="rm-mtn-label" x="863.0" y="249.0">Mt Kilimanjaro</text><polygon class="rm-mtn" points="665.0,345.5 683.0,318.5 701.0,345.5"/><polygon class="rm-snow" points="677.06,327.5 683.0,318.5 688.94,327.5"/><text class="rm-mtn-label" x="683.0" y="308.0">Mt Meru</text><path class="rm-route rm-out" d="M776.0 386.0 L659.0 368.0 L455.0 521.0 L416.0 365.0 L356.0 356.0 L311.0 338.0 L152.0 209.0 L101.0 89.0"/><path class="rm-route rm-back" d="M101.0 96.0 L275.0 276.0 L344.0 309.0 L416.0 372.0 L374.0 450.0 L659.0 375.0 L776.0 393.0"/><g class="rm-pin"><circle cx="776.0" cy="389.0" r="14"/><text x="776.0" y="394.5">1</text></g><text class="rm-label rm-halo" x="798.0" y="425.0" text-anchor="middle"><tspan x="798.0" dy="0">Kilimanjaro Airport</tspan></text><text class="rm-label" x="798.0" y="425.0" text-anchor="middle"><tspan x="798.0" dy="0">Kilimanjaro Airport</tspan></text><g class="rm-pin"><circle cx="659.0" cy="371.0" r="14"/><text x="659.0" y="376.5">2</text></g><text class="rm-label rm-halo" x="653.0" y="407.0" text-anchor="middle"><tspan x="653.0" dy="0">Arusha</tspan></text><text class="rm-label" x="653.0" y="407.0" text-anchor="middle"><tspan x="653.0" dy="0">Arusha</tspan></text><g class="rm-pin"><circle cx="455.0" cy="524.0" r="14"/><text x="455.0" y="529.5">3</text></g><text class="rm-label rm-halo" x="475.0" y="530.0" text-anchor="start"><tspan x="475.0" dy="0">Tarangire National Park</tspan></text><text class="rm-label" x="475.0" y="530.0" text-anchor="start"><tspan x="475.0" dy="0">Tarangire National Park</tspan></text><g class="rm-pin"><circle cx="416.0" cy="368.0" r="14"/><text x="416.0" y="373.5">4</text></g><text class="rm-label rm-halo" x="436.0" y="374.0" text-anchor="start"><tspan x="436.0" dy="0">Mto wa Mbu</tspan></text><text class="rm-label" x="436.0" y="374.0" text-anchor="start"><tspan x="436.0" dy="0">Mto wa Mbu</tspan></text><g class="rm-pin"><circle cx="356.0" cy="359.0" r="14"/><text x="356.0" y="364.5">5</text></g><text class="rm-label rm-halo" x="356.0" y="393.0" text-anchor="middle"><tspan x="356.0" dy="0">Karatu</tspan></text><text class="rm-label" x="356.0" y="393.0" text-anchor="middle"><tspan x="356.0" dy="0">Karatu</tspan></text><g class="rm-pin"><circle cx="311.0" cy="341.0" r="14"/><text x="311.0" y="346.5">6</text></g><text class="rm-label rm-halo" x="291.0" y="361.0" text-anchor="end"><tspan x="291.0" dy="0">Ngorongoro</tspan><tspan x="291.0" dy="20">Conservation Area</tspan></text><text class="rm-label" x="291.0" y="361.0" text-anchor="end"><tspan x="291.0" dy="0">Ngorongoro</tspan><tspan x="291.0" dy="20">Conservation Area</tspan></text><g class="rm-pin"><circle cx="152.0" cy="212.0" r="14"/><text x="152.0" y="217.5">7</text></g><text class="rm-label rm-halo" x="132.0" y="208.0" text-anchor="end"><tspan x="132.0" dy="0">Serengeti</tspan><tspan x="132.0" dy="20">National Park</tspan></text><text class="rm-label" x="132.0" y="208.0" text-anchor="end"><tspan x="132.0" dy="0">Serengeti</tspan><tspan x="132.0" dy="20">National Park</tspan></text><g class="rm-pin"><circle cx="101.0" cy="92.0" r="14"/><text x="101.0" y="97.5">8</text></g><text class="rm-label rm-halo" x="121.0" y="98.0" text-anchor="start"><tspan x="121.0" dy="0">Central Serengeti</tspan></text><text class="rm-label" x="121.0" y="98.0" text-anchor="start"><tspan x="121.0" dy="0">Central Serengeti</tspan></text><g class="rm-pin"><circle cx="275.0" cy="272.0" r="14"/><text x="275.0" y="277.5">9</text></g><text class="rm-label rm-halo" x="275.0" y="250.0" text-anchor="middle"><tspan x="275.0" dy="0">Ngorongoro Highlands</tspan></text><text class="rm-label" x="275.0" y="250.0" text-anchor="middle"><tspan x="275.0" dy="0">Ngorongoro Highlands</tspan></text><g class="rm-pin"><circle cx="344.0" cy="305.0" r="14"/><text x="344.0" y="310.5">10</text></g><text class="rm-label rm-halo" x="364.0" y="299.0" text-anchor="start"><tspan x="364.0" dy="0">Ngorongoro Crater</tspan></text><text class="rm-label" x="364.0" y="299.0" text-anchor="start"><tspan x="364.0" dy="0">Ngorongoro Crater</tspan></text><g class="rm-pin"><circle cx="374.0" cy="446.0" r="14"/><text x="374.0" y="451.5">11</text></g><text class="rm-label rm-halo" x="352.0" y="442.0" text-anchor="end"><tspan x="352.0" dy="0">Lake Manyara</tspan><tspan x="352.0" dy="20">National Park</tspan></text><text class="rm-label" x="352.0" y="442.0" text-anchor="end"><tspan x="352.0" dy="0">Lake Manyara</tspan><tspan x="352.0" dy="20">National Park</tspan></text><g class="rm-north"><path d="M894 30 L885 56 L903 56 Z"/><text x="894" y="76">N</text></g></svg>
+    </div>
+    <div class="route-key"><span><i class="rk-out"></i>Days 1 to 3: Out to the Serengeti</span><span><i class="rk-back"></i>Days 5 to 8: Back via Ngorongoro &amp; Lake Manyara</span></div>
+    <ol class="route-stops">
+      <li><span class="rs-place">Kilimanjaro International Airport</span><span class="rs-day">Day 1</span></li>
+      <li><span class="rs-place">Arusha</span><span class="rs-day">Day 1</span></li>
+      <li><span class="rs-place">Tarangire National Park</span><span class="rs-day">Day 2</span></li>
+      <li><span class="rs-place">Mto wa Mbu</span><span class="rs-day">Day 2</span></li>
+      <li><span class="rs-place">Karatu</span><span class="rs-day">Day 3</span></li>
+      <li><span class="rs-place">Ngorongoro Conservation Area</span><span class="rs-day">Day 3</span></li>
+      <li><span class="rs-place">Serengeti National Park</span><span class="rs-day">Day 3</span></li>
+      <li><span class="rs-place">Central Serengeti</span><span class="rs-day">Days 3 to 5</span></li>
+      <li><span class="rs-place">Ngorongoro Highlands</span><span class="rs-day">Day 5</span></li>
+      <li><span class="rs-place">Ngorongoro Crater</span><span class="rs-day">Day 6</span></li>
+      <li><span class="rs-place">Mto wa Mbu</span><span class="rs-day">Day 6</span></li>
+      <li><span class="rs-place">Lake Manyara National Park</span><span class="rs-day">Day 7</span></li>
+      <li><span class="rs-place">Arusha</span><span class="rs-day">Day 7</span></li>
+      <li><span class="rs-place">Kilimanjaro International Airport</span><span class="rs-day">Day 8</span></li>
+    </ol>
+    <p class="route-note">Map is for illustration and not to scale.</p>
+  </div>
   <div class="itin">
     <div class="day open reveal">
       <button class="day-head" type="button" aria-expanded="true"><span class="day-num">Day<b>1</b></span><span class="day-title">Arrive in Kilimanjaro, Transfer to Arusha</span><span class="day-chev">+</span></button>
