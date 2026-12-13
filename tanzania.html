@@ -21,7 +21,9 @@ gtag('config', 'AW-18590926472', { allow_enhanced_conversions: true });
 <meta property="og:title" content="Tanzania Safari Girls Trip | Women-Only Serengeti &amp; Ngorongoro Safari | TGE">
 <meta property="og:description" content="8-day women-only Tanzania safari. Small group, max 10 women, everything planned. Join the waitlist for 2027 &amp; 2028 dates.">
 <meta property="og:url" content="https://www.thatgirlexperiences.com/tanzania.html">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=70">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -189,6 +191,39 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
 
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
   .reveal.visible { opacity: 1; transform: none; }
+
+  /* Photos (free Unsplash stock for now; swap for TGE's own safari photos later) */
+  .hero { background: #3A2340; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
+  .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,46,.55) 0%, rgba(58,35,64,.35) 40%, rgba(107,58,46,.55) 100%); }
+  .hero::before { display: none; }
+  .route { max-width: 980px; margin: -1rem auto 2.8rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem .5rem; font-size: .8rem; letter-spacing: .06em; color: var(--dusk); }
+  .route span.stop { background: var(--white); border: 1px solid rgba(201,169,110,.45); padding: .35rem .8rem; border-radius: 50px; font-weight: 500; }
+  .route span.arrow { color: var(--gold); }
+  .hl-card { padding: 0; overflow: hidden; }
+  .hl-photo { aspect-ratio: 4 / 3; background: var(--sand); overflow: hidden; }
+  .hl-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .hl-card:hover .hl-photo img { transform: scale(1.05); }
+  .hl-text { padding: 1.4rem 1.5rem 1.6rem; }
+  .day.open .day-body { max-height: 1400px; }
+  .day-photo { margin: 0 0 1rem; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--sand); }
+  .day-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .day-stay { display: inline-block; margin-top: .7rem; font-size: .8rem; background: var(--cream-warm); color: var(--dusk); padding: .35rem .85rem; border-radius: 50px; font-weight: 500; }
+  .stay-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+  .stay-card { background: var(--white); border-radius: 20px; padding: 1.6rem 1.5rem; box-shadow: 0 8px 30px rgba(28,43,45,.05); border-top: 4px solid var(--savanna); }
+  .stay-nights { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--savanna); font-weight: 600; margin-bottom: .4rem; }
+  .stay-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; line-height: 1.2; margin-bottom: .2rem; }
+  .stay-where { font-size: .82rem; color: var(--gold-deep); font-weight: 500; margin-bottom: .6rem; }
+  .stay-card p { font-size: .88rem; color: var(--text-light); }
+  .stay-note { max-width: 640px; margin: 1.6rem auto 0; text-align: center; font-size: .8rem; color: var(--text-light); }
+  .gallery { display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .3rem 1.5rem 1rem; margin: 0 -1.5rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery figure { flex: 0 0 auto; width: min(72vw, 320px); scroll-snap-align: center; border-radius: 18px; overflow: hidden; position: relative; aspect-ratio: 4 / 5; background: var(--sand); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 1rem .9rem; color: var(--white); font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(28,20,24,.6) 100%); }
+  .gallery-hint { text-align: center; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-light); margin-top: .4rem; }
+  @media (min-width: 1100px) { .gallery { justify-content: center; flex-wrap: wrap; overflow: visible; margin: 0 auto; max-width: 1100px; } .gallery figure { width: 250px; } .gallery-hint { display: none; } }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
   @media (max-width: 560px) {
     section { padding: 4rem 1.15rem; }
@@ -212,6 +247,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   <div class="nav-right">
     <a href="#highlights" class="nav-link">The Trip</a>
     <a href="#itinerary" class="nav-link">Itinerary</a>
+    <a href="#stays" class="nav-link">Stays</a>
     <a href="#faq" class="nav-link">FAQs</a>
     <a href="#waitlist" class="nav-cta">Join the Waitlist</a>
   </div>
@@ -219,10 +255,11 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1800&q=70" alt="Safari jeep driving across the savanna at sunset" fetchpriority="high"></div>
   <div class="hero-content">
     <div class="hero-tag">Women-Only Safari Girls Trip in Tanzania</div>
     <h1 class="hero-title">Wild &amp; Free<br><em>in Tanzania</em></h1>
-    <p class="hero-sub">Serengeti + Ngorongoro Crater + Tarangire + Big Five Game Drives + Girls Community</p>
+    <p class="hero-sub">Tarangire + Central Serengeti + Ngorongoro Crater + Lake Manyara + Big Five Game Drives + Girls Community</p>
     <div class="hero-details">
       <div><div class="hero-detail-value">8</div><div class="hero-detail-label">Days</div></div>
       <div class="hero-divider"></div>
@@ -233,26 +270,6 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
     <p class="hero-soon"><strong>Coming 2027 &amp; 2028.</strong> Join the waitlist to hear the dates first.</p>
     <a href="#waitlist" class="btn">Join the Waitlist</a>
   </div>
-  <svg class="hero-land" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path fill="#3A2340" fill-opacity=".55" d="M0 170 C 220 140 420 150 640 160 C 860 170 1080 135 1440 150 L1440 260 L0 260 Z"/>
-    <g fill="#2A1A2E">
-      <path d="M0 205 C 300 185 600 200 900 195 C 1150 190 1300 200 1440 196 L1440 260 L0 260 Z"/>
-      <!-- acacia left -->
-      <rect x="236" y="120" width="7" height="82"/>
-      <path d="M239 150 L214 118 L218 116 L241 144 Z M240 140 L268 112 L272 115 L243 146 Z"/>
-      <ellipse cx="238" cy="112" rx="88" ry="16"/>
-      <ellipse cx="206" cy="118" rx="40" ry="10"/>
-      <ellipse cx="276" cy="116" rx="46" ry="11"/>
-      <!-- acacia right -->
-      <rect x="1126" y="136" width="6" height="62"/>
-      <path d="M1129 160 L1108 136 L1112 134 L1131 156 Z M1130 152 L1152 130 L1156 133 L1132 157 Z"/>
-      <ellipse cx="1130" cy="130" rx="70" ry="13"/>
-      <ellipse cx="1160" cy="134" rx="34" ry="9"/>
-      <!-- giraffes -->
-      <path d="M930 196 L934 168 L930 150 L926 146 L928 120 L924 112 L930 110 L936 118 L934 146 L944 150 L958 150 L962 168 L962 196 L958 196 L956 172 L938 172 L936 196 Z"/>
-      <path d="M990 197 L993 176 L990 162 L987 158 L989 138 L986 132 L991 130 L996 137 L994 158 L1002 161 L1013 161 L1016 176 L1016 197 L1013 197 L1011 179 L997 179 L995 197 Z"/>
-    </g>
-  </svg>
 </section>
 
 <!-- WHO IT'S FOR -->
@@ -267,13 +284,14 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   <div class="eyebrow reveal">The Trip</div>
   <h2 class="section-title reveal">Your Bucket-List <em>Safari</em></h2>
   <p class="section-intro reveal">Eight days across Tanzania's most famous parks, with game drives every day and comfortable lodges and tented camps to come back to.</p>
+  <div class="route reveal"><span class="stop">Arusha</span><span class="arrow">→</span><span class="stop">Tarangire</span><span class="arrow">→</span><span class="stop">Central Serengeti</span><span class="arrow">→</span><span class="stop">Ngorongoro Highlands</span><span class="arrow">→</span><span class="stop">Ngorongoro Crater</span><span class="arrow">→</span><span class="stop">Lake Manyara</span><span class="arrow">→</span><span class="stop">Arusha</span></div>
   <div class="hl-grid">
-    <div class="hl-card reveal"><div class="hl-icon">🦁</div><h3>Big Cats of the Serengeti</h3><p>Two nights in the Central Serengeti, one of the best places in Africa to spot lions, leopards and cheetahs.</p></div>
-    <div class="hl-card reveal"><div class="hl-icon">🦏</div><h3>Big Five in the Crater</h3><p>Drive down into the Ngorongoro Crater, home to the rare black rhino and one of Africa's richest wildlife areas.</p></div>
-    <div class="hl-card reveal"><div class="hl-icon">🐘</div><h3>Elephants &amp; Baobabs</h3><p>A full day in Tarangire, famous for its huge elephant herds and giant baobab trees.</p></div>
-    <div class="hl-card reveal"><div class="hl-icon">🌿</div><h3>Lake Manyara</h3><p>Lush forests, flamingos, and the chance to spot Manyara's tree-climbing lions.</p></div>
-    <div class="hl-card reveal"><div class="hl-icon">🚙</div><h3>Private 4x4 Game Drives</h3><p>Toyota Land Cruisers with pop-up roofs, just for our group, with expert English-speaking safari guides.</p></div>
-    <div class="hl-card reveal"><div class="hl-icon">⛺</div><h3>Lodges &amp; Tented Camps</h3><p>Handpicked safari lodges and tented camps, twin share with 2 girls per room.</p></div>
+    <div class="hl-card reveal"><div class="hl-photo"><img src="https://images.unsplash.com/photo-1507088164404-020d1e905959?auto=format&fit=crop&w=800&q=70" alt="A pride of lions walking through golden grass" loading="lazy"></div><div class="hl-text"><h3>Big Cats of the Serengeti</h3><p>Two nights in the Central Serengeti's Seronera area, one of the best places in Africa to spot lions, leopards and cheetahs all year round.</p></div></div>
+    <div class="hl-card reveal"><div class="hl-photo"><img src="https://images.unsplash.com/photo-1726075016723-6ea81c84925c?auto=format&fit=crop&w=800&q=70" alt="Two rhinos standing in the grass" loading="lazy"></div><div class="hl-text"><h3>Big Five in the Crater</h3><p>Drive 600 metres down into the Ngorongoro Crater, home to the rare black rhino and one of Africa's richest wildlife areas.</p></div></div>
+    <div class="hl-card reveal"><div class="hl-photo"><img src="https://images.unsplash.com/photo-1507087549419-3ec469e82d13?auto=format&fit=crop&w=800&q=70" alt="Four elephants beside the trees" loading="lazy"></div><div class="hl-text"><h3>Elephants &amp; Baobabs</h3><p>A full day in Tarangire, famous for its huge elephant herds and giant baobab trees.</p></div></div>
+    <div class="hl-card reveal"><div class="hl-photo"><img src="https://images.unsplash.com/photo-1713639160585-fa2ea361e01e?auto=format&fit=crop&w=800&q=70" alt="A flock of flamingos standing in the water" loading="lazy"></div><div class="hl-text"><h3>Lake Manyara</h3><p>Lush groundwater forests, flamingos, and the chance to spot Manyara's famous tree-climbing lions.</p></div></div>
+    <div class="hl-card reveal"><div class="hl-photo"><img src="https://images.unsplash.com/photo-1516497084411-042e90c17be1?auto=format&fit=crop&w=800&q=70" alt="Safari vehicle driving through a herd of buffalo" loading="lazy"></div><div class="hl-text"><h3>Private 4x4 Game Drives</h3><p>Toyota Land Cruisers with pop-up roofs, just for our group, with professional English-speaking safari guides.</p></div></div>
+    <div class="hl-card reveal"><div class="hl-photo"><img src="https://images.unsplash.com/photo-1615209635653-52e675012cdd?auto=format&fit=crop&w=800&q=70" alt="White clouds over green mountains" loading="lazy"></div><div class="hl-text"><h3>Ngorongoro Highlands</h3><p>Rolling green hills, volcanic views and Maasai villages, with a night at a mountain lodge in the highlands.</p></div></div>
   </div>
 </section>
 
@@ -281,41 +299,70 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
 <section id="itinerary">
   <div class="eyebrow reveal">Itinerary</div>
   <h2 class="section-title reveal">Eight Days on <em>Safari</em></h2>
-  <p class="section-intro reveal">Sample itinerary. Final details may change slightly before launch.</p>
+  <p class="section-intro reveal">Your day-by-day safari, from Kilimanjaro and back. Final details may change slightly before launch.</p>
   <div class="itin">
     <div class="day open reveal">
-      <button class="day-head" type="button" aria-expanded="true"><span class="day-num">Day<b>1</b></span><span class="day-title">Welcome to Tanzania</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner">Land at Kilimanjaro International Airport, where your safari guide meets you and drives you to your lodge in Arusha, with views of Mount Meru on a clear day. Settle in, meet the girls, and enjoy dinner together before the adventure begins.<div class="day-meta">Arusha · Dinner</div></div></div>
+      <button class="day-head" type="button" aria-expanded="true"><span class="day-num">Day<b>1</b></span><span class="day-title">Arrive in Kilimanjaro, Transfer to Arusha</span><span class="day-chev">+</span></button>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1777929746615-3dda58c30425?auto=format&fit=crop&w=1000&q=70" alt="A giraffe crossing the road near a safari vehicle" loading="lazy"></div>Land at Kilimanjaro International Airport, where your safari guide welcomes you and drives you to Arusha, the gateway to Tanzania's Northern Safari Circuit, with views of Mount Meru on a clear day. Check in, relax after the flight, meet the girls, and enjoy dinner together before the adventure begins.<div class="day-meta">Meals: Dinner</div><div class="day-stay">Stay: Njiro Legacy, Arusha</div></div></div>
     </div>
     <div class="day reveal">
       <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>2</b></span><span class="day-title">Tarangire National Park</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner">Your first full day of game drives, in a park famous for its giant baobab trees and big elephant herds. Look out for lions, leopards, giraffes and zebras, with a picnic lunch in the park. Overnight near Mto wa Mbu.<div class="day-meta">Mto wa Mbu · Breakfast, Lunch, Dinner</div></div></div>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1505148230895-d9a785a555fa?auto=format&fit=crop&w=1000&q=70" alt="Three elephants walking across the grass" loading="lazy"></div>After an early breakfast, drive to Tarangire for a full day of game drives. The park is famous for its giant baobab trees and big elephant herds, and the Tarangire River draws wildlife in, especially in the dry season. Look out for lions, leopards, giraffes, zebras, wildebeest and buffalo, with a picnic lunch in the park. In the afternoon, drive to Mto wa Mbu for the night.<div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Ikumbi Safari Lodge, Mto wa Mbu</div></div></div>
     </div>
     <div class="day reveal">
-      <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>3</b></span><span class="day-title">Into the Serengeti</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner">Drive up through the green Ngorongoro Highlands, past Maasai villages, and down onto the endless plains of the Serengeti. Afternoon game drive in the Central Serengeti, then dinner at camp under the African sky.<div class="day-meta">Central Serengeti · Breakfast, Lunch, Dinner</div></div></div>
+      <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>3</b></span><span class="day-title">Ngorongoro Conservation Area to the Central Serengeti</span><span class="day-chev">+</span></button>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1580145575237-75fec2a0320b?auto=format&fit=crop&w=1000&q=70" alt="A big herd of wildebeest on the savanna with safari vehicles nearby" loading="lazy"></div>Drive through the Ngorongoro Conservation Area, with views over the green highlands, rolling hills and traditional Maasai settlements, then out onto the endless plains of the Serengeti. Afternoon game drive in the Seronera area, famous for lions, leopards and cheetahs, with a picnic lunch on the way. Dinner at camp under the African sky.<div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Nakupenda Luxury Camp, Central Serengeti</div></div></div>
     </div>
     <div class="day reveal">
-      <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>4</b></span><span class="day-title">A Full Day in the Serengeti</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner">Morning and afternoon game drives around the Seronera area, known for big cats all year round. Depending on the season, you may see the great herds of wildebeest and zebra on the move. Picnic lunch out on the plains.<div class="day-meta">Central Serengeti · Breakfast, Lunch, Dinner</div></div></div>
+      <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>4</b></span><span class="day-title">A Full Day in the Central Serengeti</span><span class="day-chev">+</span></button>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1667987486234-a1330e262ea3?auto=format&fit=crop&w=1000&q=70" alt="A leopard resting in a tree" loading="lazy"></div>Morning and afternoon game drives around Seronera, known for its open plains, riverine forests and big predator numbers all year round. Search for lions, leopards, cheetahs, elephants, giraffes and hyenas, and depending on the season, the great herds of wildebeest and zebra on the move. Picnic lunch out in the wild.<div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Nakupenda Luxury Camp, Central Serengeti</div></div></div>
     </div>
     <div class="day reveal">
-      <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>5</b></span><span class="day-title">Ngorongoro Highlands</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner">One last game drive on the way out of the Serengeti, then up into the cool, green Ngorongoro Highlands. Arrive at your mountain lodge in the afternoon with time to slow down and take in the views.<div class="day-meta">Ngorongoro Highlands · Breakfast, Lunch, Dinner</div></div></div>
+      <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>5</b></span><span class="day-title">Central Serengeti to the Ngorongoro Highlands</span><span class="day-chev">+</span></button>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1634662049778-df98fcf2f8e9?auto=format&fit=crop&w=1000&q=70" alt="Green valley and mountains in the Ngorongoro Highlands" loading="lazy"></div>One last game drive on the way out of the Serengeti, then up into the Ngorongoro Highlands, with green hills, volcanic landscapes and Maasai communities. Arrive at your mountain lodge in the afternoon with time to slow down and take in the views.<div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Mvuli Mountain Lodge, Ngorongoro Highlands</div></div></div>
     </div>
     <div class="day reveal">
       <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>6</b></span><span class="day-title">Ngorongoro Crater</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner">An early start to drive 600 metres down into the Ngorongoro Crater, a world of grasslands, soda lakes and incredible wildlife, including the rare black rhino. Picnic lunch on the crater floor, then back to Mto wa Mbu for the night.<div class="day-meta">Mto wa Mbu · Breakfast, Lunch, Dinner</div></div></div>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1745885979468-44a855f8a5fa?auto=format&fit=crop&w=1000&q=70" alt="Wide view of a crater floor with a lake and mountains" loading="lazy"></div>An early start and a 600-metre drive down into the Ngorongoro Crater, one of Africa's most extraordinary wildlife sanctuaries. Explore grasslands, acacia woodland, freshwater pools and a soda lake, looking for elephants, lions, buffalo, hippos, hyenas and the rare black rhino. Picnic lunch on the crater floor, then drive back up the crater walls to Mto wa Mbu.<div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Ikumbi Safari Lodge, Mto wa Mbu</div></div></div>
     </div>
     <div class="day reveal">
       <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>7</b></span><span class="day-title">Lake Manyara National Park</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner">A game drive through Manyara's groundwater forests and lake shores, looking for elephants, hippos, flamingos and the famous tree-climbing lions. Drive back to Arusha for a final dinner together.<div class="day-meta">Arusha · Breakfast, Lunch, Dinner</div></div></div>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1670786445697-e0b6570d2687?auto=format&fit=crop&w=1000&q=70" alt="Two flamingos standing in the water" loading="lazy"></div>A game drive through Manyara's lush groundwater forests and lake shores, looking for elephants, giraffes, zebras, buffalo, baboons, hippos and the famous tree-climbing lions. Depending on the season, you may see flamingos on the lake. Picnic lunch in the park, then drive back to Arusha for a final dinner together.<div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Njiro Legacy, Arusha</div></div></div>
     </div>
     <div class="day reveal">
       <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>8</b></span><span class="day-title">Farewell, Tanzania</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner">A slow breakfast, then your transfer to Kilimanjaro or Arusha Airport for your flight home, with new best friends and a camera roll full of memories.<div class="day-meta">Breakfast</div></div></div>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1520124442480-b5c60b0f80c2?auto=format&fit=crop&w=1000&q=70" alt="Two giraffes standing among the bushes" loading="lazy"></div>A relaxed breakfast, then your safari guide drives you to Kilimanjaro International Airport or Arusha Airport for your flight home, with new best friends and a camera roll full of memories.<div class="day-meta">Meals: Breakfast</div></div></div>
     </div>
   </div>
+</section>
+
+<!-- WHERE YOU'LL STAY -->
+<section id="stays">
+  <div class="eyebrow reveal">7 Nights</div>
+  <h2 class="section-title reveal">Where You'll <em>Stay</em></h2>
+  <p class="section-intro reveal">Safari lodges and tented camps with proper beds, twin share with 2 girls per room.</p>
+  <div class="stay-grid">
+    <div class="stay-card reveal"><div class="stay-nights">Nights 1 &amp; 7</div><h3>Njiro Legacy</h3><div class="stay-where">Arusha</div><p>Your base at the start and end of the safari, with a welcome dinner and a farewell dinner together.</p></div>
+    <div class="stay-card reveal"><div class="stay-nights">Nights 2 &amp; 6</div><h3>Ikumbi Safari Lodge</h3><div class="stay-where">Mto wa Mbu</div><p>A safari lodge near Tarangire, Lake Manyara and the Ngorongoro Crater, for a good rest between big game drive days.</p></div>
+    <div class="stay-card reveal"><div class="stay-nights">Nights 3 &amp; 4</div><h3>Nakupenda Luxury Camp</h3><div class="stay-where">Central Serengeti</div><p>A tented camp right in the Serengeti, so you fall asleep to the sounds of the wild.</p></div>
+    <div class="stay-card reveal"><div class="stay-nights">Night 5</div><h3>Mvuli Mountain Lodge</h3><div class="stay-where">Ngorongoro Highlands</div><p>A mountain lodge in the cool green highlands, close to the crater for an early start.</p></div>
+  </div>
+  <p class="stay-note reveal">If a lodge is unavailable on your dates, we'll book one of a similar standard.</p>
+</section>
+
+<!-- GALLERY -->
+<section class="hl-section" id="wildlife">
+  <div class="eyebrow reveal">On Safari</div>
+  <h2 class="section-title reveal">Who You Might <em>Meet</em></h2>
+  <div class="gallery reveal">
+    <figure><img src="https://images.unsplash.com/photo-1627394677773-55f9aec6d19c?auto=format&fit=crop&w=700&q=70" alt="A lioness in golden grass" loading="lazy"><figcaption>Lions</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1586584525758-f63cd62475a6?auto=format&fit=crop&w=700&q=70" alt="A herd of elephants on green grass" loading="lazy"><figcaption>Elephants</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1703934169695-9c91c8bc69c3?auto=format&fit=crop&w=700&q=70" alt="A giraffe running past the trees" loading="lazy"><figcaption>Giraffes</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1566296524462-e0a341bf65e6?auto=format&fit=crop&w=700&q=70" alt="Five zebras standing together" loading="lazy"><figcaption>Zebras</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1528277342758-f1d7613953a2?auto=format&fit=crop&w=700&q=70" alt="A herd of buffalo walking through the grass at golden hour" loading="lazy"><figcaption>Buffalo</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1519659528534-7fd733a832a0?auto=format&fit=crop&w=700&q=70" alt="A hot air balloon over zebras on the plains" loading="lazy"><figcaption>Balloon Sunrise (Optional)</figcaption></figure>
+  </div>
+  <p class="gallery-hint">Swipe to see more</p>
 </section>
 
 <!-- INCLUSIONS -->
@@ -331,10 +378,11 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
         <li>Professional English-speaking safari guides</li>
         <li>All game drives in the itinerary</li>
         <li>All national park &amp; conservation fees</li>
-        <li>Ngorongoro Crater fees</li>
-        <li>All meals on safari, including picnic lunches</li>
+        <li>Ngorongoro Crater service &amp; descent fees</li>
+        <li>All meals from Day 1 dinner to Day 8 breakfast, including picnic lunches on game drives</li>
         <li>Bottled drinking water on safari</li>
-        <li>Airport pick-up &amp; drop-off</li>
+        <li>Airport pick-up &amp; drop-off (Kilimanjaro or Arusha)</li>
+        <li>Government taxes &amp; levies</li>
         <li>A TGE host &amp; a small group of up to 10 women</li>
       </ul>
     </div>
@@ -347,7 +395,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
         <li>Drinks at lodges &amp; camps</li>
         <li>Tips for safari guides &amp; lodge staff</li>
         <li>Optional extras, like a hot air balloon safari</li>
-        <li>Personal spending</li>
+        <li>Personal spending, like laundry &amp; souvenirs</li>
       </ul>
     </div>
   </div>
