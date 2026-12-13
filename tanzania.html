@@ -267,6 +267,20 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   .rs-day { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); white-space: nowrap; }
   .route-note { text-align: center; font-size: .78rem; color: var(--text-light); margin-top: 1rem; }
   @media (max-width: 640px) { .route-card { padding: 1.5rem 1rem 1.3rem; } .route-stops { grid-template-columns: 1fr; } }
+
+  .story-section { padding-top: 1rem; }
+  .story-card { max-width: 760px; margin: 0 auto; background: var(--white); border-radius: 22px; padding: 2.2rem 2.2rem 2rem; box-shadow: 0 10px 40px rgba(28,43,45,.06); }
+  .story-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.7rem, 3.6vw, 2.3rem); font-weight: 600; text-align: center; line-height: 1.2; margin-bottom: 1rem; }
+  .story-title em { color: var(--savanna); }
+  .story-lead { text-align: center; font-size: 1.02rem; color: var(--text-dark); max-width: 620px; margin: 0 auto 1.8rem; }
+  .story-steps { list-style: none; counter-reset: st; margin: 0 0 1.6rem; padding: 0; position: relative; }
+  .story-steps::before { content: ""; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; background: var(--sand); }
+  .story-steps li { counter-increment: st; position: relative; padding: 0 0 1.2rem 3rem; font-size: .97rem; color: var(--text-light); line-height: 1.7; }
+  .story-steps li:last-child { padding-bottom: 0; }
+  .story-steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--white); font-size: .8rem; font-weight: 600; }
+  .story-steps strong { color: var(--text-dark); font-weight: 600; }
+  .story-close { text-align: center; font-size: .97rem; color: var(--text-light); padding-top: 1.4rem; border-top: 1px solid var(--sand); margin: 0; }
+  @media (max-width: 640px) { .story-card { padding: 1.8rem 1.3rem 1.6rem; } .story-steps li { padding-left: 2.7rem; } }
 </style>
 <script src="tge-forms.js?v=20261208a"></script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -313,25 +327,6 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   <div class="for-box reveal">
     <strong>Overview: </strong>Lions, leopards and cheetahs on the Serengeti plains, wildebeest, elephants under baobab trees, the Big Five in the Ngorongoro Crater, sunsets over the savannah, and a small group of girls to share it all with. Come solo or with a friend, everything, from start to finish, is planned for you. Women only, affordable luxe, small group safari adventure.
   </div>
- <div class="for-box reveal">
-    <strong>Your Safari Girls Adventure: </strong>This unforgettable 8-day Tanzania wildlife safari takes you through some of Tanzania's
-most spectacular national parks and wildlife destinations, combining multiple exciting game drives,
-breathtaking landscapes, an adventure-packed itinerary and handpicked, affordable luxe accommodation.
-     <br>
-Beginning in Arusha, your adventure takes you to Tarangire National Park, famous for its
-impressive elephant herds and iconic baobab trees. You will then continue towards the world-
-renowned Serengeti National Park, where you will spend two nights exploring the wildlife-
-rich Central Serengeti, particularly the Seronera region, famous for its remarkable
-concentration of big cats and year-round wildlife viewing.
-From Serengeti, you will travel through the beautiful Ngorongoro Conservation Area and
-experience the spectacular Ngorongoro Highlands before continuing to the magnificent
-Ngorongoro Crater. Here, you will enjoy an exciting game drive in one of Africa's most
-extraordinary wildlife sanctuaries, with opportunities to spot the Big Five, including the rare
-black rhinoceros. <br>
-Your safari will continue to Lake Manyara National Park, a beautiful destination famous for
-its diverse birdlife, lush groundwater forests, elephants, and tree-climbing lions.
-Throughout the journey, you will enjoy private game drives, your local professional safari guide, spectacular scenery, and handpicked accommodation carefully selected to provide you with the best experience on our Tanzania Girls Safari Adventure.
-  </div>
 </section>
 
 <!-- HIGHLIGHTS -->
@@ -347,6 +342,21 @@ Throughout the journey, you will enjoy private game drives, your local professio
     <div class="hl-card reveal"><div class="hl-photo"><img src="https://images.unsplash.com/photo-1713639160585-fa2ea361e01e?auto=format&fit=crop&w=800&q=70" alt="A flock of flamingos standing in the water" loading="lazy"></div><div class="hl-text"><h3>Lake Manyara</h3><p>Lush groundwater forests, flamingos, and the chance to spot Manyara's famous tree-climbing lions.</p></div></div>
     <div class="hl-card reveal"><div class="hl-photo"><img src="https://images.unsplash.com/photo-1516497084411-042e90c17be1?auto=format&fit=crop&w=800&q=70" alt="Safari vehicle driving through a herd of buffalo" loading="lazy"></div><div class="hl-text"><h3>Private 4x4 Safari Vehicle for Game Drives</h3><p>Private 4x4 Safari Toyota Land Cruisers with pop-up roofs for our safari game drives, just for our group, with professional English-speaking local safari guides.</p></div></div>
     <div class="hl-card reveal"><div class="hl-photo"><img src="https://images.unsplash.com/photo-1615209635653-52e675012cdd?auto=format&fit=crop&w=800&q=70" alt="White clouds over green mountains" loading="lazy"></div><div class="hl-text"><h3>Ngorongoro Highlands</h3><p>Rolling green hills, volcanic views and Maasai villages, with a night at a mountain lodge in the highlands.</p></div></div>
+  </div>
+</section>
+
+<!-- YOUR SAFARI GIRLS ADVENTURE -->
+<section class="story-section">
+  <div class="story-card reveal">
+    <h2 class="story-title">Your Safari Girls <em>Adventure</em></h2>
+    <p class="story-lead">This unforgettable 8-day Tanzania wildlife safari takes you through some of Tanzania's most spectacular national parks and wildlife destinations, combining multiple exciting game drives, breathtaking landscapes, an adventure-packed itinerary and handpicked, affordable luxe accommodation.</p>
+    <ol class="story-steps">
+      <li>Beginning in <strong>Arusha</strong>, your adventure takes you to <strong>Tarangire National Park</strong>, famous for its impressive elephant herds and iconic baobab trees.</li>
+      <li>You will then continue towards the world-renowned <strong>Serengeti National Park</strong>, where you will spend two nights exploring the wildlife-rich <strong>Central Serengeti</strong>, particularly the Seronera region, famous for its remarkable concentration of big cats and year-round wildlife viewing.</li>
+      <li>From Serengeti, you will travel through the beautiful <strong>Ngorongoro Conservation Area</strong> and experience the spectacular <strong>Ngorongoro Highlands</strong> before continuing to the magnificent <strong>Ngorongoro Crater</strong>. Here, you will enjoy an exciting game drive in one of Africa's most extraordinary wildlife sanctuaries, with opportunities to spot the Big Five, including the rare black rhinoceros.</li>
+      <li>Your safari will continue to <strong>Lake Manyara National Park</strong>, a beautiful destination famous for its diverse birdlife, lush groundwater forests, elephants, and tree-climbing lions.</li>
+    </ol>
+    <p class="story-close">Throughout the journey, you will enjoy private game drives, your local professional safari guide, spectacular scenery, and handpicked accommodation carefully selected to provide you with the best experience on our Tanzania Girls Safari Adventure.</p>
   </div>
 </section>
 
