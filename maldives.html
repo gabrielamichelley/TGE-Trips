@@ -1304,6 +1304,8 @@ img.img-missing { visibility: hidden; }
 .flight-note { border: 1px solid rgba(201,123,132,0.35); background: #fff; }
 .dates-section .flight-note { margin-top: 1rem; font-size: 0.86rem; line-height: 1.65; }
 .inclusion-item.flight-note { padding: 0.85rem 1rem; border-radius: 12px; font-size: 0.84rem; }
+.dep-confirmed { display: inline-block; vertical-align: middle; margin-left: 0.5rem; padding: 0.18rem 0.6rem; border-radius: 50px; background: var(--teal-soft); color: var(--ocean-deep); font-family: 'Jost', system-ui, sans-serif; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; line-height: 1.4; white-space: nowrap; text-decoration: none; }
+.flight-confirmed { display: block; margin-top: 0.5rem; color: var(--ocean-deep); }
 @media (max-width: 1099px) { .trip-main .moment-tile { width: calc((100vw - 4rem - 3 * 16px) / 3.3); } }
 @media (max-width: 860px) { .trip-main .founder-wrap { grid-template-columns: 1fr; } .trip-main .ti-callout { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .trip-main .moment-tile { width: calc((100vw - 2.3rem - 12px) / 2); } .trip-main .trust-grid { display: flex; } .trip-main .hscroll { margin: 0 -1.15rem; padding: 0 1.15rem 10px; scroll-padding-inline: 1.15rem; } .trip-main .ti-callout-body { padding: 1.75rem 1.35rem; } }
@@ -1911,7 +1913,7 @@ html, body { overflow-x: hidden; }
   </div>
   <div class="boat-note">Return airport transfers &amp; speedboats are included.</div>
 </div>
-<div class="inclusion-item flight-note" style="flex-direction: column; gap: 0.3rem;"><span><strong>✈️ Please read before booking flights:</strong> We advise against booking non-refundable flights until the trip minimum has been met (5 guests). If we have to cancel the trip, you will be fully refunded for all payments made to us. Please do not book your flights before booking the trip with us and before we have notified you via email to book your flights.</span></div>
+<div class="inclusion-item flight-note" style="flex-direction: column; gap: 0.3rem;"><span><strong>✈️ Please read before booking flights:</strong> We advise against booking non-refundable flights until the trip minimum has been met (5 guests). If we have to cancel the trip, you will be fully refunded for all payments made to us. Please do not book your flights before booking the trip with us and before we have notified you via email to book your flights.</span><span class="flight-confirmed"><strong>The July departure (22–31 Jul 2027) is confirmed</strong> and you may book flights for it.</span></div>
 </div>
 </div>
 </div>
@@ -1932,7 +1934,7 @@ html, body { overflow-x: hidden; }
   </div>
   <div class="boat-note">Speedboats don't run after dark & times are subject to weather. Return airport transfers &amp; speedboats are included.</div>
 </div>
-  <div class="faq-disclaimer flight-note"><strong>✈️ Please read before booking flights:</strong> We advise against booking non-refundable flights until the trip minimum has been met (5 guests). If we have to cancel the trip, you will be fully refunded for all payments made to us. Please do not book your flights before booking the trip with us and before we have notified you via email to book your flights.</div>
+  <div class="faq-disclaimer flight-note"><strong>✈️ Please read before booking flights:</strong> We advise against booking non-refundable flights until the trip minimum has been met (5 guests). If we have to cancel the trip, you will be fully refunded for all payments made to us. Please do not book your flights before booking the trip with us and before we have notified you via email to book your flights.<span class="flight-confirmed"><strong>The July departure (22–31 Jul 2027) is confirmed</strong> and you may book flights for it.</span></div>
 </section>
 
 
@@ -1962,7 +1964,7 @@ html, body { overflow-x: hidden; }
 <button aria-selected="false" class="dep-tab" data-dep="may27" role="tab" type="button">
 <span class="dep-tab-date">22–31 May 2027</span><span class="dep-tab-status">SOLD OUT</span>
 </button>
-<button aria-selected="true" class="dep-tab active" data-dep="jul27" role="tab" type="button">
+<button aria-selected="true" class="dep-tab active" data-dep="jul27" data-confirmed="Confirmed Departure" role="tab" type="button">
 <span class="dep-tab-date">22–31 Jul 2027</span><span class="dep-tab-status">FEW SPOTS LEFT</span>
 </button>
 <button aria-selected="true" class="dep-tab active" data-dep="aug27" role="tab" type="button">
@@ -2721,6 +2723,7 @@ window.TGE_MOMENTS = [
     var d = txt(t, '.dep-tab-date'), s = txt(t, '.dep-tab-status'), cls = statusClass(s);
     var r = document.createElement('div'); r.className = 'tgx-dep' + (cls === 'out' ? ' is-out' : ''); r.setAttribute('role', 'listitem');
     var db = document.createElement('button'); db.type = 'button'; db.className = 'tgx-dep-date'; db.textContent = d;
+    if (t.getAttribute('data-confirmed')) { var cp = document.createElement('span'); cp.className = 'dep-confirmed'; cp.textContent = t.getAttribute('data-confirmed'); db.appendChild(cp); }
     db.addEventListener('click', function () { select(t); smooth($('#where-you-stay')); });
     var l = document.createElement('span'); l.className = 'tgx-dep-len'; l.textContent = len;
     var st = document.createElement('span'); st.className = 'tgx-dep-status ' + (cls === 'calm' ? '' : cls); st.textContent = s;
@@ -2736,6 +2739,7 @@ window.TGE_MOMENTS = [
     var s = txt(t, '.dep-tab-status'), cls = statusClass(s);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'book-dep' + (cls === 'out' ? ' is-out' : '');
     var a = document.createElement('span'); a.textContent = txt(t, '.dep-tab-date');
+    if (t.getAttribute('data-confirmed')) { var cp = document.createElement('span'); cp.className = 'dep-confirmed'; cp.textContent = t.getAttribute('data-confirmed'); a.appendChild(cp); }
     var c = document.createElement('small'); c.className = cls; c.textContent = s;
     b.appendChild(a); b.appendChild(c); b.addEventListener('click', function () { select(t); });
     bookDeps.appendChild(b);
