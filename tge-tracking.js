@@ -86,6 +86,8 @@
   /* GA4-style event (shows in Google tag diagnostics; also usable if GA4 is linked later) */
   function gev(name, data) { try { if (window.gtag) window.gtag('event', name, Object.assign({ send_to: [GADS.id, GA4_ID] }, data || {})); log('google event', name, data); } catch (e) {} }
   function gItems(id, name, value) { return [{ item_id: String(id || ''), item_name: name || '', item_category: 'Group Trip', price: Number(value) || 0, quantity: 1 }]; }
+  /* remove a saved value */
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function cEvent(name) { clarity('event', name); log('clarity event', name); }
   function cTag(k, v) { if (v === undefined || v === null || v === '') return; clarity('set', k, String(v).slice(0, 255)); log('clarity tag', k, v); }
@@ -101,8 +103,6 @@
     var j = d.createElement(s); j.async = 1; j.src = u;
     var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(j, f);
   }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
-  try { window.oaiq('init', DEBUG ? { pixelId: OAI_PIXEL, debug: true } : { pixelId: OAI_PIXEL }); } catch (e) {}
-
   /* OpenAI amounts are whole numbers in cents: $1,999.00 -> 199900 */
   function cents(v) { var n = Math.round((Number(v) || 0) * 100); return n > 0 ? n : 0; }
   function oaiContents(id, name, value, cur) {
@@ -122,17 +122,117 @@
     var o = { custom_event_name: name }; if (eventId) o.event_id = eventId;
     oai('custom', { type: 'custom' }, o);
   }
-  /* Hashed email for better ChatGPT match rates (OpenAI wants SHA-256 of trimmed + lowercased email).
-     Resolves within ~0.8s even if hashing is unavailable, so events are never held back. */
-  function oaiIdentify(em) {
-    em = String(em || '').trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || !(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.resolve();
-    var hashed = crypto.subtle.digest('SHA-256', new TextEncoder().encode(em)).then(function (buf) {
-      var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-      try { window.oaiq('init', { pixelId: OAI_PIXEL, user: { email_sha256: hex } }); } catch (e) {}
+  /* ---------- Customer matching (email + phone + name), shared by every ad platform ----------
+     Starts only when she submits a form or WeTravel passes on her checkout details.
+     - Meta, TikTok, Google Ads + GA4: their own tags SHA-256 hash the details in the browser before sending.
+     - ChatGPT Ads: we hash here, following OpenAI's rules (it never hashes for us).
+     - Between visits only the HASHES are kept in her browser ('tge_id'), never the readable details. They let
+       a returning lead's later page views, checkouts and bookings be matched too.
+     Google only uses names together with a postcode + country (we don't ask for those), so it gets email + phone. */
+  var PIXELS = ['1713039786496101', '1464656837954144'];
+  var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function normEmail(v) { v = String(v || '').trim().toLowerCase(); return EMAIL_RE.test(v) ? v : ''; }
+  /* Digits with country code, no "+" or leading zeros. Without a country code (+ or 00) we can't know the country, so it is skipped. */
+  function normPhone(v) {
+    v = String(v || '').trim().replace(/\(0\)/g, '');
+    if (!/^(\+|00)/.test(v)) return '';
+    v = v.replace(/\D/g, '').replace(/^0+/, '');
+    return /^\d{8,15}$/.test(v) ? v : '';
+  }
+  /* Lowercase, no spaces or punctuation; accents stay (José -> josé) */
+  function normName(v) { return String(v || '').toLowerCase().replace(/[\s!-\/:-@\[-`{-~]/g, ''); }
+  function makePerson(email, phone, first, last, full) {
+    if (!first && full) { var w = String(full).trim().split(/\s+/); first = w.shift(); last = last || w.join(' '); }
+    return { em: normEmail(email), ph: normPhone(phone), fn: normName(first), ln: normName(last) };
+  }
+  function sha(v) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+  /* saved = { m: {em, ph, fn, ln} (Meta + OpenAI format), gp: phone hashed with "+" (Google/TikTok format), x: hashed customer ID } */
+  var saved = {};
+  try { saved = JSON.parse(ls('tge_id') || '{}') || {}; } catch (e) { saved = {}; }
+  if (!saved.m || !/^[a-f0-9]{64}$/.test(saved.m.em || '')) saved = {};
+
+  function oaiInit() {
+    var o = { pixelId: OAI_PIXEL }, m = saved.m;
+    if (DEBUG) o.debug = true;
+    if (m) {
+      o.user = { email_sha256: m.em, external_id_sha256: saved.x };
+      if (m.ph) o.user.phone_number_sha256 = m.ph;
+      if (m.fn) o.user.first_name_sha256 = m.fn;
+      if (m.ln) o.user.last_name_sha256 = m.ln;
+    }
+    try { window.oaiq('init', o); } catch (e) {}
+  }
+
+  var person = {}, personSig = '';            // readable details: this page only, never saved
+  function identify(p) {
+    if (!p || !p.em) return Promise.resolve();
+    if (person.em !== p.em) person = {};       // someone else's details: don't mix two people
+    ['em', 'ph', 'fn', 'ln'].forEach(function (k) { if (p[k]) person[k] = p[k]; });
+    var now = { em: person.em, ph: person.ph, fn: person.fn, ln: person.ln }, sig = JSON.stringify(now);
+    if (sig !== personSig) {
+      personSig = sig;
+      var meta = {}, k;
+      for (k in now) if (now[k]) meta[k] = now[k];
+      PIXELS.forEach(function (id) { fb('init', id, meta); });
+      var tk = { email: now.em }, g = { email: now.em };
+      if (now.ph) { tk.phone_number = '+' + now.ph; g.phone_number = '+' + now.ph; }
+      try { if (window.ttq && window.ttq.identify) window.ttq.identify(tk); } catch (e) {}
+      try { if (window.gtag) window.gtag('set', 'user_data', g); } catch (e) {}
+    }
+    if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.resolve();
+    var hashed = sha(now.em).then(function (em) {
+      return Promise.all([
+        now.ph ? sha(now.ph) : '', now.fn ? sha(now.fn) : '', now.ln ? sha(now.ln) : '',
+        now.ph ? sha('+' + now.ph) : '', sha('lead_' + em.slice(0, 16))      // same ID as "Clarity ID" in the lead sheet
+      ]).then(function (h) {
+        var same = saved.m && saved.m.em === em, old = same ? saved.m : {};
+        var m = { em: em }, ph = h[0] || old.ph, fn = h[1] || old.fn, ln = h[2] || old.ln;
+        if (ph) m.ph = ph; if (fn) m.fn = fn; if (ln) m.ln = ln;
+        saved = { m: m, gp: h[3] || (same && saved.gp) || '', x: h[4] };
+        ls('tge_id', JSON.stringify(saved));
+        lsDel('tge_em'); lsDel('tge_ph');
+        oaiInit();
+      });
     }).catch(function () {});
+    /* never hold an event back for more than ~0.8s */
     return Promise.race([hashed, new Promise(function (r) { setTimeout(r, 800); })]);
   }
+
+  /* Returning lead: use the saved hashes from the very first event (Meta does the same in each page's <head>) */
+  oaiInit();
+  if (saved.m) {
+    try { if (window.gtag) window.gtag('set', 'user_data', saved.gp ? { sha256_email_address: saved.m.em, sha256_phone_number: saved.gp } : { sha256_email_address: saved.m.em }); } catch (e) {}
+    try { if (window.ttq && window.ttq.identify) window.ttq.identify(saved.gp ? { email: saved.m.em, phone_number: saved.gp } : { email: saved.m.em }); } catch (e) {}
+  } else if (ls('tge_em')) {
+    identify(makePerson(ls('tge_em'), ls('tge_ph')));      // one-off: replace the old readable copy with hashes
+  }
+
+  /* ---------- Server-to-server copy for ChatGPT Ads (Conversions API) ----------
+     Leads travel with the form itself; bookings are posted to the same TGE Lead Collector (Apps Script), already hashed.
+     Same event ID as the pixel, so OpenAI keeps one and drops the copy. The API key lives only in Apps Script. */
+  function cookie(n) { try { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
+  function matchExtras() {
+    return { _oai: '1', _ts: String(Date.now()), _oppref: cookie('__oppref'), _obref: cookie('__obref'), _ua: String(navigator.userAgent || '').slice(0, 500) };
+  }
+  function relayOrder(eid, order) {
+    try {
+      if (!window.TGE_LEAD_ENDPOINT || !window.fetch) return;
+      var c = (order.contents && order.contents[0]) || {}, m = saved.m || {};
+      var f = Object.assign(matchExtras(), {
+        _event: 'order', _ajax: '1', _page: location.origin + location.pathname, _eid: eid,
+        _amount: String(order.amount || 0), _currency: order.currency || 'USD', _qty: String(c.quantity || 1),
+        _trip_id: c.id || '', _trip: c.name || '',
+        _h_em: m.em || '', _h_ph: m.ph || '', _h_fn: m.fn || '', _h_ln: m.ln || '', _h_x: saved.x || ''
+      });
+      fetch(window.TGE_LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(f) }).catch(function () {});
+      log('order relayed to server', eid);
+    } catch (e) {}
+  }
+
   oai('page_viewed', { type: 'contents' });
 
   /* Clarity loads async — make sure calls queue even before it arrives */
@@ -309,7 +409,6 @@
        your Sales campaigns optimise for)
      - anything else is saved on the Clarity recording so we learn the steps */
   var purchaseSent = false, wtSeen = {};
-  var PIXELS = ['1713039786496101', '1464656837954144'];
   function isWTOrigin(o) { return /(^|\.)wetravel\.com$/i.test(String(o || '').replace(/^https?:\/\//, '').replace(/:\d+$/, '')); }
   /* WeTravel has used a few message shapes over time: {type}, {event}, {action}, {name},
      sometimes nested in {data:{...}} or sent as a JSON string. Flatten them all. */
@@ -325,16 +424,19 @@
     return out;
   }
   function norm(t) { return String(t).toLowerCase().replace(/[^a-z]/g, ''); }
-  function pickEmail(d) {
-    var em = String(d.email || d.buyer_email || d.customer_email || (d.buyer && d.buyer.email) || (d.customer && d.customer.email) || '').trim().toLowerCase();
-    return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? em : '';
+  /* Her details, if WeTravel's message includes them (d.name is the message name, so it is not used) */
+  function pickPerson(d) {
+    var b = d.buyer || d.customer || {};
+    if (typeof b !== 'object') b = {};
+    return makePerson(d.email || d.buyer_email || d.customer_email || b.email,
+      d.phone || d.phone_number || d.buyer_phone || d.customer_phone || b.phone || b.phone_number,
+      d.first_name || d.buyer_first_name || b.first_name, d.last_name || d.buyer_last_name || b.last_name,
+      d.full_name || d.buyer_name || d.customer_name || b.full_name || b.name);
   }
-  function matchUser(em) {
-    if (!em) return;
-    try { if (window.ttq && window.ttq.identify) window.ttq.identify({ email: em }); } catch (x) {}
-    PIXELS.forEach(function (id) { fb('init', id, { em: em }); });
-    clarity('identify', em, null, null, em);
-    try { if (GADS.id && window.gtag) window.gtag('set', 'user_data', { email: em }); } catch (x) {}
+  function matchUser(p) {
+    if (!p.em) return Promise.resolve();
+    clarity('identify', p.em, null, null, p.em);
+    return identify(p);
   }
   var stepSent = {};
 
@@ -350,19 +452,19 @@
     try { var hist = JSON.parse(ls('tge_wt_log') || '[]'); hist.push([new Date().toISOString(), type, Object.keys(d).join(',')]); ls('tge_wt_log', JSON.stringify(hist.slice(-40))); } catch (x) {}
     if (!wtSeen[type]) { wtSeen[type] = 1; cEvent('wt_' + type.replace(/[^\w]/g, '_').slice(0, 40)); }
     cTag('wt_last_message', type);
-    var em = pickEmail(d);
+    var who = pickPerson(d);
 
     if (n === 'booknowclicked' || n === 'wtrvlbooknowclicked') {
       fb('trackCustom', 'Book Now Button Click', { source: d.source, content_name: d.trip_title || (trip && trip.name) });
       return;
     }
     if (n === 'inquirysent' || n === 'inquirysubmitted' || n === 'leadcreated') {
-      matchUser(em);
+      var ready = matchUser(who);
       fb('track', 'Lead', { content_name: d.trip_name || d.trip_title || (trip && trip.name), content_category: 'WeTravel inquiry' });
       tt('SubmitForm', ttData(trip && trip.id, d.trip_title || (trip && trip.name), 0));
       gads(GADS.leadLabel);
       gev('generate_lead', { lead_source: 'WeTravel inquiry' });
-      oaiIdentify(em).then(function () { oai('lead_created', { type: 'customer_action' }); });
+      ready.then(function () { oai('lead_created', { type: 'customer_action' }); });
       return;
     }
     /* ONLY WeTravel's official confirmed-booking message counts as a booking (paid/confirmed checkout).
@@ -371,15 +473,15 @@
     var isPurchase = n === 'bookingconfirmed' || n === 'wtrvlbookingconfirmed';
     if (!isPurchase) {
       /* Any checkout step message (traveler info / add-ons / payment) = she is filling in the checkout */
-      if (/(payment|traveler|traveller|participant|addon|insurance|step)/.test(n)) { if (em) oaiIdentify(em); oaiEngaged(); }
+      if (/(payment|traveler|traveller|participant|addon|insurance|step)/.test(n)) { identify(who).then(oaiEngaged); }
       /* Checkout step messages (traveler info / add-ons / payment) - if WeTravel sends them */
       if (/payment/.test(n) && !stepSent.pay) {
-        stepSent.pay = 1; matchUser(em);
+        stepSent.pay = 1; matchUser(who);
         fb('track', 'AddPaymentInfo', tripData());
         tt('AddPaymentInfo', ttData(trip && trip.id, trip && trip.name, trip && trip.value));
         gev('add_payment_info', { value: trip ? trip.value : 0, currency: 'USD', items: gItems(trip && trip.id, trip && trip.name, trip && trip.value) });
       } else if (/(traveler|traveller|participant|addon|insurance|step)/.test(n) && !stepSent[n]) {
-        stepSent[n] = 1; matchUser(em);
+        stepSent[n] = 1; matchUser(who);
         fb('trackCustom', 'CheckoutStep', tripData({ step: type }));
       }
       return;
@@ -400,7 +502,7 @@
     ss(key, '1'); ls(key, String(Date.now()));
     var eid = 'wt_' + (oid || (tid + '_' + val + '_' + Math.floor(Date.now() / 60000)));
     var tname = d.trip_title || d.trip_name || (trip && trip.name);
-    matchUser(em);
+    var matched = matchUser(who);
     cEvent('booking_completed');
     cTag('booked', 'yes');
     cTag('booking_value', val + ' ' + cur);
@@ -413,7 +515,7 @@
     var oaiOrder = oaiContents(tid, tname, val, cur);
     if (oaiOrder.contents) oaiOrder.contents[0].quantity = Number(d.travelers || d.participants || d.quantity) || 1;
     if (oaiOrder.contents && oaiOrder.contents[0].amount) oaiOrder.contents[0].amount = Math.round(oaiOrder.contents[0].amount / oaiOrder.contents[0].quantity);
-    oaiIdentify(em).then(function () { oai('order_created', oaiOrder, { event_id: eid }); });
+    matched.then(function () { oai('order_created', oaiOrder, { event_id: eid }); relayOrder(eid, oaiOrder); });
     ls('tge_last_purchase', JSON.stringify({ at: new Date().toISOString(), trip: tname, value: val, currency: cur, id: eid, meta: !!window.fbq, google: !!window.gtag }));
     if (window.console) console.info('[TGE] Purchase sent to Meta + Google Ads + TikTok:', tname, val, cur, eid);
   });
@@ -425,20 +527,29 @@
     var orig = window.tgeSendLead;
     if (typeof orig !== 'function' || orig.__tgeOai) return;
     var wrapped = function (data, formId) {
-      var p = orig.apply(this, arguments);
+      var id = String(formId || 'form'), who = null, sid = '';
+      /* "Already booked" quiz answers come from existing guests: not a new lead */
+      var isLead = id !== 'quiz-booked';
       try {
-        var em = '';
-        try { em = data && data.get ? (data.get('email') || '') : (data && data.email) || ''; } catch (x) {}
-        var id = String(formId || 'form');
-        Promise.resolve(p).then(function (r) {
-          if (r && r.ok === false) return;
-          var eid = 'lead_' + id + '_' + Date.now();
-          oaiIdentify(em).then(function () {
-            oai('lead_created', { type: 'customer_action' }, { event_id: eid });
-            if (/popup/i.test(id)) oaiCustom('vip_signup', 'vip_' + eid);
-          });
-        }).catch(function () {});
+        if (data && data.tagName === 'FORM') data = new FormData(data);
+        var isFD = typeof FormData !== 'undefined' && data instanceof FormData;
+        var get = function (k) { var v = isFD ? data.get(k) : data && data[k]; return typeof v === 'string' ? v : ''; };
+        var set = function (k, v) { if (isFD) data.set(k, v); else if (data) data[k] = v; };
+        who = makePerson(get('email'), get('contact') || get('whatsapp') || get('phone'), get('first_name'), get('last_name'), get('name'));
+        sid = get('_sid') || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+        set('_sid', sid);
+        if (isLead) { var x = matchExtras(); for (var k in x) set(k, x[k]); }
       } catch (e) {}
+      var p = orig.call(this, data, formId);
+      Promise.resolve(p).then(function (r) {
+        if (r && r.ok === false) return;
+        return identify(who).then(function () {
+          if (!isLead) return;
+          var eid = 'lead_' + sid;                 // the server copy uses the same ID
+          oai('lead_created', { type: 'customer_action' }, { event_id: eid });
+          if (/popup/i.test(id)) oaiCustom('vip_signup', 'vip_' + eid);
+        });
+      }).catch(function () {});
       return p;
     };
     wrapped.__tgeOai = true;
@@ -460,11 +571,9 @@
     var email = em.value.trim().toLowerCase();
     var label = (name ? name + ' · ' : '') + email;
     clarity('identify', email, null, null, label);   // shows as the visitor's name in Clarity
-    var ph = f.querySelector('input[type="tel"], input[name="contact"], input[name*="phone"], input[name*="whatsapp"]');
-    var phone = ph && ph.value ? ph.value.replace(/[^\d+]/g, '') : '';
-    try { if (window.ttq && window.ttq.identify) window.ttq.identify(phone && phone.charAt(0) === '+' ? { email: email, phone_number: phone } : { email: email }); } catch (x) {}
-    PIXELS.forEach(function (id) { fb('init', id, phone && phone.charAt(0) === '+' ? { em: email, ph: phone.replace('+', '') } : { em: email }); });
-    try { if (GADS.id && window.gtag) window.gtag('set', 'user_data', phone && phone.charAt(0) === '+' ? { email: email, phone_number: phone } : { email: email }); } catch (x) {}
+    var val = function (q) { var i = f.querySelector(q); return i ? i.value : ''; };
+    identify(makePerson(email, val('input[type="tel"], input[name="contact"], input[name*="phone"], input[name*="whatsapp"]'),
+      val('input[name="first_name"]'), val('input[name="last_name"]'), val('input[name="name"]')));
     cTag('lead', 'yes');
     cTag('lead_form', f.getAttribute('action') ? f.getAttribute('action').split('/').pop() : (f.id || f.className || 'form'));
     cEvent('lead_form_submit');

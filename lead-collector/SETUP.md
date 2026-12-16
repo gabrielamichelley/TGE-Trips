@@ -67,3 +67,13 @@ Merging on GitHub updates the website only. The filter itself lives in Apps Scri
 2. **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy.** The URL stays the same.
 
 No need to run `setup` again. Blocked submissions are listed in a **Blocked Spam** tab (created on the first one) with no CRM row, email or Sender signup. If a real person ever lands there, add her to the Leads tab by hand.
+
+## Updating to v4 (ChatGPT Ads server-to-server events)
+Do this **after** merging the pull request. Until then nothing changes for signups.
+1. Apps Script → paste the new `lead-collector/Code.gs` over the old one → **Save**.
+2. ChatGPT Ads Manager → **Conversions → Diagnostics → Conversion keys → Create new key** → copy it. Treat it like a password: don't put it in GitHub, chat or email.
+3. Apps Script → **⚙ Project Settings → Script properties → Add**: Property `OPENAI_CONVERSIONS_KEY`, Value *(paste the key)* → **Save**.
+4. Editor → choose **testOpenAI** → **Run**. The Execution log should start with `200`. It only checks the connection, nothing is recorded.
+5. **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy.** The URL stays the same.
+
+To switch it off, delete the `OPENAI_CONVERSIONS_KEY` property.
