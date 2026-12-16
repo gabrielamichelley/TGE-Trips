@@ -21,6 +21,7 @@
  *   SENDER_TOKEN   (required)  your Sender API token
  *   NOTIFY_EMAIL   (optional)  where notifications/summaries go. Default: thatgirlexperiences@gmail.com
  *   ALERT_EMAIL    (optional)  where problem alerts go. Default: NOTIFY_EMAIL
+ *   OPENAI_CONVERSIONS_KEY (optional) ChatGPT Ads conversion key: turns on the server-to-server events
  *   NOTIFY_EACH    (optional)  set to "No" to stop the per-lead notification emails
  */
 
@@ -74,6 +75,121 @@ var DEFAULT_SETTINGS = [
 ];
 
 /* =================================================================
+   CHATGPT ADS  (OpenAI Conversions API, server-to-server)
+   Off until the OPENAI_CONVERSIONS_KEY script property is set.
+   Website leads + bookings use the same event ID as the website pixel, so OpenAI counts them once.
+   Brochure downloads only exist here (the pixel never sees that email), so they are sent as leads too.
+   Emails, phones, names and IDs always leave here as SHA-256 hashes. A problem never blocks a signup.
+   ================================================================= */
+
+var OPENAI_PIXEL = 'GMpv6vdwPP2vMs6jrkPCXU';
+var SITE = 'https://www.thatgirlexperiences.com';
+
+function sendLeadToOpenAI_(p) {
+  try {
+    // _oai = sent by a page whose pixel uses the matching event ID (older cached pages would count twice)
+    if (p._oai !== '1' || clean_(p.form_id) === 'quiz-booked') return;
+    var name = clean_(p.name), parts = name.split(/\s+/);
+    postOpenAI_([{
+      id: 'lead_' + clean_(p._sid), type: 'lead_created', timestamp_ms: eventTime_(p._ts), action_source: 'web',
+      source_url: pageUrl_(p._page), oppref: clean_(p._oppref) || undefined,
+      user: openAIUser_({
+        em: hashEmail_(p.email), ph: hashPhone_(clean_(p.contact) || clean_(p.whatsapp) || clean_(p.phone)),
+        fn: hashName_(clean_(p.first_name) || parts[0]), ln: hashName_(clean_(p.last_name) || parts.slice(1).join(' ')),
+        obref: p._obref, ua: p._ua
+      }),
+      data: { type: 'customer_action' }
+    }]);
+  } catch (err) { console.warn('ChatGPT Ads lead not sent: ' + err); }
+}
+
+function sendBrochureLeadToOpenAI_(lead, date) {
+  try {
+    var trip = (String(lead.form_id).match(/^wetravel-brochure-(\w+)$/) || [])[1];
+    if (!trip || Date.now() - date.getTime() > 6.5 * 86400000) return;      // OpenAI accepts the last 7 days
+    postOpenAI_([{
+      id: 'lead_' + lead._sid, type: 'lead_created', timestamp_ms: date.getTime(), action_source: 'web',
+      source_url: SITE + '/' + trip + '.html',
+      user: openAIUser_({ em: hashEmail_(lead.email), ph: hashPhone_(lead.contact) }),
+      data: { type: 'customer_action' }
+    }]);
+  } catch (err) { console.warn('ChatGPT Ads brochure lead not sent: ' + err); }
+}
+
+/** Booking confirmed in the WeTravel pop-up. The browser already hashed her details. */
+function sendOrderToOpenAI_(p) {
+  try {
+    var id = clean_(p._eid), amount = Math.round(Number(p._amount) || 0), qty = Math.max(1, Math.min(20, Math.round(Number(p._qty) || 1)));
+    if (!/^wt_[\w.\-]{1,150}$/.test(id) || amount < 0 || amount > 5000000) return;
+    var cur = /^[A-Z]{3}$/.test(clean_(p._currency)) ? clean_(p._currency) : 'USD';
+    var item = { id: clean_(p._trip_id).slice(0, 100), name: clean_(p._trip).slice(0, 200), content_type: 'product', quantity: qty };
+    var data = { type: 'contents', contents: [item] };
+    if (amount) { data.amount = amount; data.currency = cur; item.amount = Math.round(amount / qty); item.currency = cur; }
+    postOpenAI_([{
+      id: id, type: 'order_created', timestamp_ms: eventTime_(p._ts), action_source: 'web',
+      source_url: pageUrl_(p._page), oppref: clean_(p._oppref) || undefined,
+      user: openAIUser_({ em: isHash_(p._h_em), ph: isHash_(p._h_ph), fn: isHash_(p._h_fn), ln: isHash_(p._h_ln), x: isHash_(p._h_x), obref: p._obref, ua: p._ua }),
+      data: data
+    }]);
+  } catch (err) { console.warn('ChatGPT Ads booking not sent: ' + err); }
+}
+
+function postOpenAI_(events, validateOnly) {
+  var key = PropertiesService.getScriptProperties().getProperty('OPENAI_CONVERSIONS_KEY');
+  if (!key) return 'OPENAI_CONVERSIONS_KEY script property is not set';
+  var resp = UrlFetchApp.fetch('https://bzr.openai.com/v1/events?pid=' + OPENAI_PIXEL, {
+    method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + key },
+    payload: JSON.stringify({ validate_only: !!validateOnly, events: events }), muteHttpExceptions: true
+  });
+  var code = resp.getResponseCode(), out = code + ' ' + resp.getContentText().slice(0, 500);
+  if (code >= 300) {
+    console.warn('ChatGPT Ads: ' + out);
+    var cache = CacheService.getScriptCache();
+    if (!validateOnly && !cache.get('openaiAlert')) {            // at most one email every 6 hours
+      cache.put('openaiAlert', '1', 21600);
+      alert_('ChatGPT Ads server events are failing', 'Leads are still saved as normal. Only the ad tracking copy failed.\n\nOpenAI said: ' + out);
+    }
+  }
+  return out;
+}
+
+/** Run by hand after adding the key. Checks the connection; OpenAI does not record this event. */
+function testOpenAI() {
+  Logger.log(postOpenAI_([{
+    id: 'test_' + Date.now(), type: 'lead_created', timestamp_ms: Date.now(), action_source: 'web', source_url: SITE + '/',
+    user: openAIUser_({ em: hashEmail_('test@example.com'), ph: hashPhone_('+1 (415) 555-2671'), fn: hashName_('Test'), ln: hashName_("O'Connor") }),
+    data: { type: 'customer_action' }
+  }], true));
+}
+
+function openAIUser_(u) {
+  var out = {};
+  if (u.em) { out.emails_sha256 = [u.em]; out.external_ids_sha256 = [u.x || sha256_('lead_' + u.em.slice(0, 16))]; }  // same ID as the website pixel
+  if (u.ph) out.phone_numbers_sha256 = [u.ph];
+  if (u.fn) out.first_names_sha256 = [u.fn];
+  if (u.ln) out.last_names_sha256 = [u.ln];
+  if (clean_(u.obref)) out.obref = clean_(u.obref);
+  if (clean_(u.ua)) out.user_agent = clean_(u.ua).slice(0, 500);
+  return out;
+}
+/* Same clean-up rules as tge-tracking.js, so both sides produce identical hashes. */
+function hashEmail_(v) { v = clean_(v).toLowerCase(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? sha256_(v) : ''; }
+function hashPhone_(v) {
+  v = clean_(v).replace(/\(0\)/g, '');
+  if (!/^(\+|00)/.test(v)) return '';                             // no country code = can't be matched safely
+  v = v.replace(/\D/g, '').replace(/^0+/, '');
+  return /^\d{8,15}$/.test(v) ? sha256_(v) : '';
+}
+function hashName_(v) { v = clean_(v).toLowerCase().replace(/[\s!-\/:-@\[-`{-~]/g, ''); return v ? sha256_(v) : ''; }
+function sha256_(v) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v, Utilities.Charset.UTF_8)
+    .map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+function isHash_(v) { v = clean_(v); return /^[a-f0-9]{64}$/.test(v) ? v : ''; }
+function pageUrl_(v) { return clean_(v).split(/[?#]/)[0] || SITE + '/'; }
+function eventTime_(v) { var t = Number(v), now = Date.now(); return t > now - 6.5 * 86400000 && t <= now ? Math.round(t) : now; }
+
+/* =================================================================
    WEB APP  (kept as light as possible so the visitor isn't kept waiting)
    ================================================================= */
 
@@ -89,7 +205,9 @@ function doPost(e) {
       if (ajax) return json_({ ok: true });
       return thanksPage_('https://thatgirlexperiences.com');
     }
+    if (p._event === 'order') { sendOrderToOpenAI_(p); return json_({ ok: true }); }   // booking copy for ChatGPT Ads, not a signup
     var r = capture_(p);
+    if (!r.duplicate) sendLeadToOpenAI_(p);
     if (ajax) return json_({ ok: true, duplicate: !!r.duplicate });
     return thanksPage_(p._next || 'https://thatgirlexperiences.com');
   } catch (err) {
@@ -368,7 +486,10 @@ function scanWeTravel() {
       if (!lead) return;
       lead._sid = sid;
       lead._page = 'WeTravel email: ' + m.getSubject();
-      try { capture_(lead); seen[sid] = 1; } catch (err) { console.warn('WeTravel parse skipped: ' + err + ' / ' + m.getSubject()); }
+      try {
+        var res = capture_(lead); seen[sid] = 1;
+        if (!res.duplicate) sendBrochureLeadToOpenAI_(lead, m.getDate());
+      } catch (err) { console.warn('WeTravel parse skipped: ' + err + ' / ' + m.getSubject()); }
     });
   });
 }

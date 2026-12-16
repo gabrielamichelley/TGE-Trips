@@ -49,7 +49,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-var __tgeAM={};try{var __tgeEm=localStorage.getItem('tge_em'),__tgePh=localStorage.getItem('tge_ph');if(__tgeEm)__tgeAM.em=__tgeEm;if(__tgePh)__tgeAM.ph=__tgePh;}catch(e){} fbq('init', '1713039786496101', __tgeAM); /* main TGE pixel - used by the Maldives/Bali campaigns */
+var __tgeAM={};try{__tgeAM=(JSON.parse(localStorage.getItem('tge_id')||'{}')||{}).m||{};}catch(e){} fbq('init', '1713039786496101', __tgeAM); /* main TGE pixel - used by the Maldives/Bali campaigns */
 fbq('init', '1464656837954144', __tgeAM); /* homepage pixel - kept so its audiences keep filling */
 fbq('track', 'PageView');
 </script>
@@ -710,6 +710,6 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
     if (a && window.fbq) fbq('track', 'Contact', { content_name: 'WhatsApp chat', content_category: location.pathname });
   }, true);
 </script>
-<script src="/tge-tracking.js?v=20261210" defer></script>
+<script src="/tge-tracking.js?v=20261216" defer></script>
 </body>
 </html>
