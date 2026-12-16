@@ -77,3 +77,9 @@ Do this **after** merging the pull request. Until then nothing changes for signu
 5. **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy.** The URL stays the same.
 
 To switch it off, delete the `OPENAI_CONVERSIONS_KEY` property.
+
+## Updating to v4.1 (brochure leads counted once)
+1. Apps Script → paste the new `lead-collector/Code.gs` over the old one → **Save**.
+2. **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy.** The URL stays the same.
+
+Your OpenAI key and other script properties stay as they are.

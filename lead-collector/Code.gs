@@ -107,10 +107,13 @@ function sendBrochureLeadToOpenAI_(lead, date) {
   try {
     var trip = (String(lead.form_id).match(/^wetravel-brochure-(\w+)$/) || [])[1];
     if (!trip || Date.now() - date.getTime() > 6.5 * 86400000) return;      // OpenAI accepts the last 7 days
+    var em = hashEmail_(lead.email);
+    if (!em) return;
+    // WeTravel can send two emails for one download, so the ID is per person + trip: OpenAI keeps the first, drops the repeat
     postOpenAI_([{
-      id: 'lead_' + lead._sid, type: 'lead_created', timestamp_ms: date.getTime(), action_source: 'web',
+      id: 'lead_brochure_' + trip + '_' + em.slice(0, 16), type: 'lead_created', timestamp_ms: date.getTime(), action_source: 'web',
       source_url: SITE + '/' + trip + '.html',
-      user: openAIUser_({ em: hashEmail_(lead.email), ph: hashPhone_(lead.contact) }),
+      user: openAIUser_({ em: em, ph: hashPhone_(lead.contact) }),
       data: { type: 'customer_action' }
     }]);
   } catch (err) { console.warn('ChatGPT Ads brochure lead not sent: ' + err); }
