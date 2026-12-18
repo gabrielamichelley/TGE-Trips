@@ -1512,7 +1512,7 @@ html, body { overflow-x: hidden; }
       <div class="bf-eyebrow">✦ Island Life Sale ✦</div>
       <div class="bf-headline"><s>$899</s> → <em>$699</em> total</div>
       <div class="bf-ends"><strong>$649 USD</strong> if you come with a friend · <strong>$699 USD</strong> if you come solo</div>
-      <div class="bf-ends">Sale ends 18 Dec, 11:59pm Sydney time<span class="sale-endtime"></span></div>
+      <div class="bf-ends">Sale ends 18 Dec, 11:59pm PT<span class="sale-endtime"></span></div>
     </div>
     <div class="bf-clock" role="timer" aria-live="off" aria-label="Time left in the Island Life sale">
       <div class="bf-unit"><b data-u="d">0</b><span>Days</span></div>
@@ -3102,14 +3102,14 @@ window.TGE_MOMENTS = [
 <script id="tge-sale-timer-js">
 /* ===== Island Life sale countdown: hero banner + booking card chip. Hides itself when the sale ends. ===== */
 (function () {
-  var SALE_END = new Date('2026-12-18T23:59:59+11:00').getTime();   // = Fri 18 Dec 2026, 11:59pm Sydney time
+  var SALE_END = new Date('2026-12-18T23:59:59-08:00').getTime();   // = Fri 18 Dec 2026, 11:59pm US Pacific time (7:59pm Sat 19 Dec Sydney)
   var banner = document.getElementById('saleBanner'), chip = document.getElementById('saleChip');
   if (!banner && !chip) return;
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   try {
     var local = new Date(SALE_END).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-    var sydney = Intl.DateTimeFormat().resolvedOptions().timeZone === 'Australia/Sydney';
-    if (!sydney) document.querySelectorAll('.sale-endtime').forEach(function (el) { el.textContent = ' (your time: ' + local + ')'; });
+    var pacific = Intl.DateTimeFormat().resolvedOptions().timeZone === 'America/Los_Angeles';
+    if (!pacific) document.querySelectorAll('.sale-endtime').forEach(function (el) { el.textContent = ' (your time: ' + local + ')'; });
   } catch (e) {}
   function tick() {
     var left = SALE_END - Date.now();
