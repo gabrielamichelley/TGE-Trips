@@ -1163,6 +1163,10 @@ section { padding: 4.5rem 2rem; position: relative; }
 .combo-btn-secondary { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.6rem; border-radius: 50px; border: 1px solid rgba(201,169,110,0.5); color: var(--text-dark); text-decoration: none; font-size: 0.76rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; background: rgba(255,255,255,0.6); }
 .combo-how { font-size: 0.82rem; line-height: 1.65; }
 @media (max-width: 640px) { .combo-card { padding: 1.5rem; } .combo-legs { grid-template-columns: 1fr; } .combo-btns > a { flex: 1 1 100%; justify-content: center; } }
+/* "Book the Full Experience" opens Komodo's WeTravel checkout on this page (Komodo + Bali add-on). WeTravel's script adds its own button styles, so the original look is re-applied here */
+.wtrvl-checkout_button.combo-btn-primary { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-height: 52px !important; height: auto !important; min-width: 0 !important; padding: 0 1.8rem !important; margin: 0 !important; border: 0 !important; border-radius: 50px !important; background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important; color: #fff !important; font-family: 'Jost', system-ui, sans-serif !important; font-size: 0.8rem !important; font-weight: 500 !important; letter-spacing: 0.18em !important; text-transform: uppercase !important; text-decoration: none !important; line-height: 1.2 !important; box-shadow: var(--shadow-cta) !important; cursor: pointer !important; -webkit-appearance: none; appearance: none; }
+.wtrvl-checkout_button.combo-btn-primary:hover { color: #fff !important; }
+@media (max-width: 640px) { .combo-btns > .wtrvl-checkout_button.combo-btn-primary { flex: 1 1 100% !important; } }
 
 /* Why travel with us (trip pages) */
 .why-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
@@ -2143,7 +2147,7 @@ html, body { overflow-x: hidden; }
 <div class="combo-price"><span class="combo-price-from">+</span>$1,299<span class="combo-price-usd">USD</span></div>
 <div class="combo-note">for all 14 days · includes your Bali → Labuan Bajo flight + an extra hotel night in Bali + airport transfers, so getting there is all covered</div>
 <div class="combo-btns">
-<a class="combo-btn-primary" href="https://www.wetravel.com/trips/becoming-her-girls-trip-that-girl-experiences-9867630528?_wbc" rel="noopener" target="_blank">Book the Full Experience →</a>
+<button class="wtrvl-checkout_button combo-btn-primary" id="wt-btn-combo" data-env="https://www.wetravel.com" data-version="v0.4" data-uid="2374713" data-uuid="9867630528" href="https://www.wetravel.com/checkout_embed?uuid=9867630528">Book the Full Experience →</button>
 <a class="combo-btn-secondary" href="komodo.html" rel="noopener" target="_blank">See the Komodo Trip</a>
 </div>
 <div class="combo-how">Want the Full Experience? Book through the Komodo trip and add <strong>“Island Life Bali (+$699)”</strong> at checkout — 14 days full island experience, BEST VALUE: Bali -&gt; Komodo flight + extra connecting night in Bali + airport transfers included, at no additional costs.</div>
