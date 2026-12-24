@@ -299,6 +299,13 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   .wg-chips span { font-size: .75rem; background: var(--cream-warm); color: var(--text-dark); border: 1px solid var(--sand); padding: .28rem .7rem; border-radius: 50px; }
   @media (max-width: 960px) { .wg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 620px) { .wg-grid { grid-template-columns: 1fr; } }
+
+  /* PRIVATE SAFARI ENQUIRY (small secondary button) */
+  .btn-private { display: inline-block; margin-top: .9rem; padding: .62rem 1.3rem; border: 1px solid rgba(255,255,255,.75); border-radius: 50px; color: var(--white); font-family: 'Jost', sans-serif; font-size: .68rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; background: rgba(255,255,255,.08); backdrop-filter: blur(4px); transition: background .2s ease, transform .2s ease; }
+  .btn-private:hover { background: rgba(255,255,255,.2); transform: translateY(-1px); }
+  .btn-private.on-light { border-color: var(--gold); color: var(--gold-deep); background: transparent; backdrop-filter: none; }
+  .btn-private.on-light:hover { background: rgba(201,169,110,.12); }
+  .cta-stack { display: flex; flex-direction: column; align-items: center; }
 </style>
 <script src="tge-forms.js?v=20261208a"></script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -336,7 +343,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
       <div><div class="hero-detail-value">Small Groups</div><div class="hero-detail-label">Women Only</div></div>
     </div>
     <p class="hero-soon"><strong>Coming in 2027 &amp; 2028.</strong> Join the waitlist for first access when the trip launches.</p>
-    <a href="#waitlist" class="btn">Join the Waitlist</a>
+    <div class="cta-stack"><a href="#waitlist" class="btn">Join the Waitlist</a><a href="https://wa.me/61423831882?text=Hey%21%20I%27d%20love%20to%20enquire%20about%20a%20Private%20Safari%20in%20Tanzania%21%0A%0AGroup%20size%3A%0ATravel%20dates%3A%0AAnything%20else%3A" class="btn-private" target="_blank" rel="noopener">Enquire About a Private Safari</a></div>
   </div>
 </section>
 
@@ -625,7 +632,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
 <section class="final">
   <h2 class="section-title reveal">Come Solo. Leave With a <em>Safari Squad.</em></h2>
   <p class="reveal">Save your spot on the waitlist and be the first to hear when the Tanzania dates drop.</p>
-  <a href="#waitlist" class="btn reveal">Join the Waitlist</a>
+  <div class="cta-stack reveal"><a href="#waitlist" class="btn">Join the Waitlist</a><a href="https://wa.me/61423831882?text=Hey%21%20I%27d%20love%20to%20enquire%20about%20a%20Private%20Safari%20in%20Tanzania%21%0A%0AGroup%20size%3A%0ATravel%20dates%3A%0AAnything%20else%3A" class="btn-private" target="_blank" rel="noopener">Enquire About a Private Safari</a></div>
 </section>
 
 <footer class="footer">
