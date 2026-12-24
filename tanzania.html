@@ -782,7 +782,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
       <div class="pv-row">
         <div class="wl-field"><label for="pvGuests">Number of Guests <span class="pv-req">*</span></label><input id="pvGuests" class="wl-input" type="number" name="guests" min="1" max="50" inputmode="numeric" required placeholder="e.g. 4"></div>
         <div class="wl-field"><label for="pvLength">Length <span class="pv-req">*</span></label>
-          <select id="pvLength" class="wl-input wl-select" name="length" required>
+          <select id="pvLength" class="wl-input wl-select" name="trip_length" required>
             <option value="" selected disabled>Choose length</option>
             <option>3 to 4 Days</option>
             <option>5 to 6 Days</option>
@@ -837,7 +837,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
     function show(id, on) { document.getElementById(id).classList.toggle('show', !!on); }
     form.addEventListener('change', function () { if (radio('safari_type')) show('pvTypeErr'); if (radio('zanzibar')) show('pvZnzErr'); });
     form.addEventListener('submit', function (e) {
-      var okText = val('name') && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')) && Number(val('guests')) >= 1 && val('length');
+      var okText = val('name') && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')) && Number(val('guests')) >= 1 && val('trip_length');
       var okType = !!radio('safari_type'), okZnz = !!radio('zanzibar');
       show('pvTypeErr', !okType); show('pvZnzErr', !okZnz); show('pvErr', !okText);
       if (!okText || !okType || !okZnz) { e.preventDefault(); e.stopImmediatePropagation(); return; }
@@ -845,7 +845,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
         'PRIVATE SAFARI ENQUIRY\n' +
         'Number of guests: ' + val('guests') + '\n' +
         'Safari type: ' + radio('safari_type') + '\n' +
-        'Length: ' + val('length') + '\n' +
+        'Length: ' + val('trip_length') + '\n' +
         'With Zanzibar: ' + radio('zanzibar') + '\n' +
         'Budget: ' + (val('budget') || '-') + '\n' +
         'Planned dates: ' + (val('planned_dates') || '-') + '\n' +
