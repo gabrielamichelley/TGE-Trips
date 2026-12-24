@@ -306,6 +306,27 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   .btn-private.on-light { border-color: var(--gold); color: var(--gold-deep); background: transparent; backdrop-filter: none; }
   .btn-private.on-light:hover { background: rgba(201,169,110,.12); }
   .cta-stack { display: flex; flex-direction: column; align-items: center; }
+
+  /* PRIVATE SAFARI ENQUIRY FORM (hidden until the button is pressed) */
+  button.btn-private { cursor: pointer; }
+  .pv-modal[hidden] { display: none; }
+  .pv-modal { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: flex-start; justify-content: center; padding: 4vh 1rem; background: rgba(28,43,45,.62); backdrop-filter: blur(4px); overflow-y: auto; -webkit-overflow-scrolling: touch; animation: pvFade .25s ease; }
+  .pv-panel { position: relative; width: 100%; max-width: 560px; background: var(--white); border-radius: 24px; padding: 2.2rem 1.6rem 1.8rem; box-shadow: 0 30px 80px rgba(0,0,0,.25); animation: pvUp .3s ease; }
+  .pv-panel h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 600; line-height: 1.15; text-align: center; margin-bottom: .4rem; }
+  .pv-panel h2 em { color: var(--gold-deep); }
+  .pv-intro { text-align: center; font-size: .9rem; color: var(--text-light); margin-bottom: 1.4rem; }
+  .pv-close { position: absolute; top: .8rem; right: .8rem; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cream); color: var(--text-dark); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+  .pv-close:hover { background: var(--sand); }
+  .pv-form { display: flex; flex-direction: column; gap: 1rem; }
+  .pv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pv-form textarea.wl-input { min-height: 96px; resize: vertical; }
+  .pv-form .btn { width: 100%; border: 0; cursor: pointer; margin-top: .3rem; }
+  .pv-req { color: var(--gold-deep); }
+  body.pv-open { overflow: hidden; }
+  @media (max-width: 520px) { .pv-row { grid-template-columns: 1fr; } .pv-panel { padding: 2rem 1.2rem 1.5rem; } }
+  @keyframes pvFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pvUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .pv-modal, .pv-panel { animation: none; } }
 </style>
 <script src="tge-forms.js?v=20261208a"></script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -343,7 +364,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
       <div><div class="hero-detail-value">Small Groups</div><div class="hero-detail-label">Women Only</div></div>
     </div>
     <p class="hero-soon"><strong>Coming in 2027 &amp; 2028.</strong> Join the waitlist for first access when the trip launches.</p>
-    <div class="cta-stack"><a href="#waitlist" class="btn">Join the Waitlist</a><a href="https://wa.me/61423831882?text=Hey%21%20I%27d%20love%20to%20enquire%20about%20a%20Private%20Safari%20in%20Tanzania%21%0A%0AGroup%20size%3A%0ATravel%20dates%3A%0AAnything%20else%3A" class="btn-private" target="_blank" rel="noopener">Enquire About a Private Safari</a></div>
+    <div class="cta-stack"><a href="#waitlist" class="btn">Join the Waitlist</a><button type="button" class="btn-private" data-private-open aria-haspopup="dialog">Enquire About a Private Safari</button></div>
   </div>
 </section>
 
@@ -632,8 +653,100 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
 <section class="final">
   <h2 class="section-title reveal">Come Solo. Leave With a <em>Safari Squad.</em></h2>
   <p class="reveal">Save your spot on the waitlist and be the first to hear when the Tanzania dates drop.</p>
-  <div class="cta-stack reveal"><a href="#waitlist" class="btn">Join the Waitlist</a><a href="https://wa.me/61423831882?text=Hey%21%20I%27d%20love%20to%20enquire%20about%20a%20Private%20Safari%20in%20Tanzania%21%0A%0AGroup%20size%3A%0ATravel%20dates%3A%0AAnything%20else%3A" class="btn-private" target="_blank" rel="noopener">Enquire About a Private Safari</a></div>
+  <div class="cta-stack reveal"><a href="#waitlist" class="btn">Join the Waitlist</a><button type="button" class="btn-private" data-private-open aria-haspopup="dialog">Enquire About a Private Safari</button></div>
 </section>
+
+<!-- PRIVATE SAFARI ENQUIRY (hidden until "Enquire About a Private Safari" is pressed) -->
+<div class="pv-modal" id="pvModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle" hidden>
+  <div class="pv-panel">
+    <button type="button" class="pv-close" id="pvClose" aria-label="Close">&times;</button>
+    <h2 id="pvTitle">Enquire About a <em>Private Safari</em></h2>
+    <p class="pv-intro">Tell us about your group and we'll get back to you with your own private Tanzania safari.</p>
+    <form class="pv-form" id="pvForm" action="https://script.google.com/macros/s/AKfycbw_VZ2f4DyQwTRKIftPpTCRq9Q7W605o4Eg9mydpDi5lpZBTZu1WtIjX2GdTOKPDB8r/exec" data-tge-form="tanzania-contact" method="POST" novalidate>
+      <input type="hidden" name="form_id" value="tanzania-contact">
+      <input type="hidden" name="trip" value="TANZANIA PRIVATE SAFARI">
+      <input type="hidden" name="source" value="Tanzania trip page – Private Safari enquiry">
+      <input type="hidden" name="message" id="pvMessage" value="">
+      <div class="wl-field"><label for="pvName">Name <span class="pv-req">*</span></label><input id="pvName" class="wl-input" type="text" name="name" required autocomplete="name" placeholder="First &amp; Last name"></div>
+      <div class="pv-row">
+        <div class="wl-field"><label for="pvEmail">Email <span class="pv-req">*</span></label><input id="pvEmail" class="wl-input" type="email" name="email" required autocomplete="email" placeholder="Your email"></div>
+        <div class="wl-field"><label for="pvWa">WhatsApp Number <span class="wl-opt">(optional)</span></label><input id="pvWa" class="wl-input" type="tel" name="contact" autocomplete="tel" placeholder="+1 555 000 0000"></div>
+      </div>
+      <div class="pv-row">
+        <div class="wl-field"><label for="pvGuests">Number of Guests <span class="pv-req">*</span></label><input id="pvGuests" class="wl-input" type="number" name="guests" min="1" max="50" inputmode="numeric" required placeholder="e.g. 4"></div>
+        <div class="wl-field"><label for="pvLength">Length <span class="pv-req">*</span></label>
+          <select id="pvLength" class="wl-input wl-select" name="length" required>
+            <option value="" selected disabled>Choose length</option>
+            <option>3 to 4 Days</option>
+            <option>5 to 6 Days</option>
+            <option>7 to 8 Days</option>
+            <option>9 to 10 Days</option>
+            <option>11+ Days</option>
+            <option>Not Sure Yet</option>
+          </select></div>
+      </div>
+      <fieldset>
+        <legend class="wl-legend">Safari Type <span class="pv-req">*</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="safari_type" value="Budget"><span>Budget</span></label>
+          <label class="chip"><input type="radio" name="safari_type" value="Affordable Luxe"><span>Affordable Luxe</span></label>
+          <label class="chip"><input type="radio" name="safari_type" value="Luxury"><span>Luxury</span></label>
+        </div>
+        <p class="wl-err" id="pvTypeErr">Please choose a safari type.</p>
+      </fieldset>
+      <fieldset>
+        <legend class="wl-legend">With Zanzibar? <span class="pv-req">*</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="zanzibar" value="Yes"><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="zanzibar" value="No"><span>No</span></label>
+        </div>
+        <p class="wl-err" id="pvZnzErr">Please choose Yes or No.</p>
+      </fieldset>
+      <div class="pv-row">
+        <div class="wl-field"><label for="pvBudget">Budget <span class="wl-opt">(optional)</span></label><input id="pvBudget" class="wl-input" type="text" name="budget" placeholder="e.g. $3,000 USD per person"></div>
+        <div class="wl-field"><label for="pvDates">Planned Dates <span class="wl-opt">(optional)</span></label><input id="pvDates" class="wl-input" type="text" name="planned_dates" placeholder="e.g. Oct 2027"></div>
+      </div>
+      <div class="wl-field"><label for="pvNotes">Message / Notes <span class="wl-opt">(optional)</span></label><textarea id="pvNotes" class="wl-input" name="notes" placeholder="Anything else we should know?"></textarea></div>
+      <p class="wl-err" id="pvErr">Please fill in the fields marked *.</p>
+      <button type="submit" class="btn">Send My Enquiry</button>
+    </form>
+  </div>
+</div>
+<script>
+  /* Private Safari enquiry: open/close + checks. Runs before tge-forms.js sends it
+     (this listener is added first), and packs every answer into the enquiry email. */
+  (function () {
+    var modal = document.getElementById('pvModal'), form = document.getElementById('pvForm');
+    if (!modal || !form) return;
+    var last = null;
+    function open(e) { last = e && e.currentTarget; modal.hidden = false; document.body.classList.add('pv-open'); setTimeout(function () { document.getElementById('pvName').focus(); }, 50); }
+    function close() { modal.hidden = true; document.body.classList.remove('pv-open'); if (last) last.focus(); }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-private-open]'), function (b) { b.addEventListener('click', open); });
+    document.getElementById('pvClose').addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+    function val(n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; }
+    function radio(n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }
+    function show(id, on) { document.getElementById(id).classList.toggle('show', !!on); }
+    form.addEventListener('change', function () { if (radio('safari_type')) show('pvTypeErr'); if (radio('zanzibar')) show('pvZnzErr'); });
+    form.addEventListener('submit', function (e) {
+      var okText = val('name') && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')) && Number(val('guests')) >= 1 && val('length');
+      var okType = !!radio('safari_type'), okZnz = !!radio('zanzibar');
+      show('pvTypeErr', !okType); show('pvZnzErr', !okZnz); show('pvErr', !okText);
+      if (!okText || !okType || !okZnz) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+      document.getElementById('pvMessage').value =
+        'PRIVATE SAFARI ENQUIRY\n' +
+        'Number of guests: ' + val('guests') + '\n' +
+        'Safari type: ' + radio('safari_type') + '\n' +
+        'Length: ' + val('length') + '\n' +
+        'With Zanzibar: ' + radio('zanzibar') + '\n' +
+        'Budget: ' + (val('budget') || '-') + '\n' +
+        'Planned dates: ' + (val('planned_dates') || '-') + '\n' +
+        'Message / notes: ' + (val('notes') || '-');
+      if (window.fbq) fbq('track', 'Lead', { content_name: 'Tanzania private safari enquiry' });
+    }, true);
+  })();
+</script>
 
 <footer class="footer">
   <div class="footer-brand">That Girl Experiences</div>
