@@ -163,14 +163,13 @@ gtag('config', 'AW-18590926472', { allow_enhanced_conversions: true });
     {
      "@type": "Offer",
      "url": "https://www.thatgirlexperiences.com/bali.html",
-     "price": "649",
+     "price": "899",
      "priceCurrency": "USD",
-     "priceValidUntil": "2026-12-18",
      "availability": "https://schema.org/InStock",
      "seller": {
       "@id": "https://www.thatgirlexperiences.com/#organization"
      },
-     "description": "On sale from USD 649 per person (USD 649 with a friend, USD 699 solo) until 18 Dec 2026"
+     "description": "USD 899 per person"
     }
    ]
   },
@@ -222,14 +221,13 @@ gtag('config', 'AW-18590926472', { allow_enhanced_conversions: true });
     {
      "@type": "Offer",
      "url": "https://www.thatgirlexperiences.com/bali.html",
-     "price": "649",
+     "price": "899",
      "priceCurrency": "USD",
-     "priceValidUntil": "2026-12-18",
      "availability": "https://schema.org/InStock",
      "seller": {
       "@id": "https://www.thatgirlexperiences.com/#organization"
      },
-     "description": "On sale from USD 649 total for 8 days (USD 649 with a friend, USD 699 solo) until 18 Dec 2026"
+     "description": "USD 899 total for 8 days"
     }
    ]
   },
@@ -264,14 +262,13 @@ gtag('config', 'AW-18590926472', { allow_enhanced_conversions: true });
     {
      "@type": "Offer",
      "url": "https://www.thatgirlexperiences.com/bali.html",
-     "price": "649",
+     "price": "899",
      "priceCurrency": "USD",
-     "priceValidUntil": "2026-12-18",
      "availability": "https://schema.org/InStock",
      "seller": {
       "@id": "https://www.thatgirlexperiences.com/#organization"
      },
-     "description": "On sale from USD 649 total for 8 days (USD 649 with a friend, USD 699 solo) until 18 Dec 2026"
+     "description": "USD 899 total for 8 days"
     }
    ]
   },
@@ -306,14 +303,13 @@ gtag('config', 'AW-18590926472', { allow_enhanced_conversions: true });
     {
      "@type": "Offer",
      "url": "https://www.thatgirlexperiences.com/bali.html",
-     "price": "649",
+     "price": "899",
      "priceCurrency": "USD",
-     "priceValidUntil": "2026-12-18",
      "availability": "https://schema.org/InStock",
      "seller": {
       "@id": "https://www.thatgirlexperiences.com/#organization"
      },
-     "description": "On sale from USD 649 total for 8 days (USD 649 with a friend, USD 699 solo) until 18 Dec 2026"
+     "description": "USD 899 total for 8 days"
     }
    ]
   },
@@ -800,6 +796,49 @@ section { padding: 4.5rem 2rem; position: relative; }
 }
 .founder-card { display: flex; flex-direction: column; gap: 1rem; }
 
+/* Co-host card (Lia) */
+.cohost { max-width: 1100px; margin: 2.75rem auto 0; }
+.cohost-divider { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #8A6A32; }
+.cohost-divider::before, .cohost-divider::after { content: ''; flex: 1; height: 1px; background: rgba(201,169,110,0.3); }
+.cohost-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; align-items: start; }
+.cohost-photo-img { aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #F2D7D5; box-shadow: 0 16px 48px rgba(74,155,173,0.18); }
+.cohost-photo-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.cohost-photo-tag { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.15rem; }
+.cohost-photo-tag strong { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
+.cohost-photo-tag span { font-size: 0.74rem; letter-spacing: 0.1em; color: #4A5E61; }
+.cohost-card { background: rgba(255,255,255,0.85); border: 1px solid rgba(201,169,110,0.15); border-radius: 22px; padding: 1.6rem 1.75rem; display: flex; flex-direction: column; gap: 1.1rem; box-shadow: 0 10px 32px rgba(74,155,173,0.08); }
+.cohost-name { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; line-height: 1.2; }
+.cohost-name em { color: #2D7A8C; }
+.cohost-sched { display: flex; flex-direction: column; gap: 0.5rem; }
+.cohost-sched-title { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #8A6A32; margin-bottom: 0.15rem; }
+.cohost-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.7rem 0.9rem; border-radius: 14px; background: #FDF8F0; border: 1px solid rgba(201,169,110,0.18); }
+.cohost-when { display: flex; flex-direction: column; line-height: 1.25; }
+.cohost-when strong { font-size: 0.95rem; font-weight: 600; color: #1C2B2D; }
+.cohost-when span { font-size: 0.78rem; color: #4A5E61; }
+.cohost-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.8rem; border-radius: 50px; font-size: 0.76rem; font-weight: 500; white-space: nowrap; }
+.cohost-chip.duo { background: #D4EDEF; color: #2D7A8C; }
+.cohost-chip.solo { background: #F2D7D5; color: #A5576A; }
+.cohost-note { margin: 0; padding: 0.85rem 1rem; border-left: 3px solid #C9A96E; border-radius: 0 12px 12px 0; background: #FAF0E4; font-size: 0.88rem; line-height: 1.65; color: #1C2B2D; }
+.cohost-intro p { margin: 0 0 0.85rem; font-size: 0.96rem; line-height: 1.8; }
+.cohost-intro p:last-child { margin-bottom: 0; }
+.cohost-sign { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.45rem; color: #2D7A8C; margin-top: 0.85rem; }
+.cohost-toggle { display: none; align-self: flex-start; background: none; border: 0; padding: 0.2rem 0; font: inherit; font-size: 0.85rem; font-weight: 500; color: #2D7A8C; cursor: pointer; border-bottom: 1px solid rgba(45,122,140,0.35); }
+@media (max-width: 860px) {
+  .cohost-wrap { grid-template-columns: 1fr; gap: 1.25rem; }
+  .cohost-photo { max-width: 320px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .cohost { margin-top: 2.25rem; }
+  .cohost-card { padding: 1.35rem 1.2rem; gap: 0.95rem; }
+  .cohost-name { font-size: 1.5rem; }
+  .cohost-intro p { font-size: 0.9rem; line-height: 1.75; }
+  .cohost-note { font-size: 0.85rem; }
+  .cohost-more { display: none; }
+  .cohost.open .cohost-more { display: block; margin-top: 0.85rem; }
+  .cohost-toggle { display: inline-block; }
+}
+@media (max-width: 380px) { .cohost-row { flex-direction: column; align-items: flex-start; } }
+
 /* WhatsApp community */
 .wa-join-section { display: flex; justify-content: center; }
 .wa-join-card { position: relative; width: 100%; max-width: 720px; overflow: hidden; text-align: center; padding: 2.75rem 2rem; border-radius: var(--r-big); border: 1px solid rgba(201,169,110,0.25); background: linear-gradient(135deg, var(--cream-warm), var(--teal-soft)); }
@@ -1163,6 +1202,10 @@ section { padding: 4.5rem 2rem; position: relative; }
 .combo-btn-secondary { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.6rem; border-radius: 50px; border: 1px solid rgba(201,169,110,0.5); color: var(--text-dark); text-decoration: none; font-size: 0.76rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; background: rgba(255,255,255,0.6); }
 .combo-how { font-size: 0.82rem; line-height: 1.65; }
 @media (max-width: 640px) { .combo-card { padding: 1.5rem; } .combo-legs { grid-template-columns: 1fr; } .combo-btns > a { flex: 1 1 100%; justify-content: center; } }
+/* "Book the Full Experience" opens Komodo's WeTravel checkout on this page (Komodo + Bali add-on). WeTravel's script adds its own button styles, so the original look is re-applied here */
+.wtrvl-checkout_button.combo-btn-primary { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-height: 52px !important; height: auto !important; min-width: 0 !important; padding: 0 1.8rem !important; margin: 0 !important; border: 0 !important; border-radius: 50px !important; background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important; color: #fff !important; font-family: 'Jost', system-ui, sans-serif !important; font-size: 0.8rem !important; font-weight: 500 !important; letter-spacing: 0.18em !important; text-transform: uppercase !important; text-decoration: none !important; line-height: 1.2 !important; box-shadow: var(--shadow-cta) !important; cursor: pointer !important; -webkit-appearance: none; appearance: none; }
+.wtrvl-checkout_button.combo-btn-primary:hover { color: #fff !important; }
+@media (max-width: 640px) { .combo-btns > .wtrvl-checkout_button.combo-btn-primary { flex: 1 1 100% !important; } }
 
 /* Why travel with us (trip pages) */
 .why-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
@@ -1498,7 +1541,7 @@ html, body { overflow-x: hidden; }
 <div class="hero-divider"></div>
 <div class="hero-detail"><div class="hero-detail-value">3</div><div class="hero-detail-label">Islands</div></div>
 <div class="hero-divider"></div>
-<div class="hero-detail hero-detail-price"><div class="hero-detail-value">From $649</div><div class="hero-detail-label">total</div><div class="hero-detail-sub">From $81 a day</div></div>
+<div class="hero-detail hero-detail-price"><div class="hero-detail-value">$899</div><div class="hero-detail-label">USD total</div><div class="hero-detail-sub">$112 a day</div></div>
 </div>
   <div class="hero-for">
 <strong>This trip is for:</strong> Girls who love travel, bucket-list adventures, new experiences, core memories, island life, the ocean, female friendships &amp; a supportive girls community that builds you up. <strong>3 ISLANDS, ONE TRIP OF A LIFETIME.</strong>
@@ -1506,9 +1549,9 @@ html, body { overflow-x: hidden; }
   <div class="bf-banner" id="saleBanner" hidden>
     <div>
       <div class="bf-eyebrow">✦ Island Life Sale ✦</div>
-      <div class="bf-headline"><s>$899</s> → <em>$649</em> total</div>
+      <div class="bf-headline"><s>$899</s> → <em>$699</em> total</div>
       <div class="bf-ends"><strong>$649 USD</strong> if you come with a friend · <strong>$699 USD</strong> if you come solo</div>
-      <div class="bf-ends">Sale ends 18 Dec, 11:59pm Sydney time<span class="sale-endtime"></span></div>
+      <div class="bf-ends">Sale ends 18 Dec, 11:59pm PT<span class="sale-endtime"></span></div>
     </div>
     <div class="bf-clock" role="timer" aria-live="off" aria-label="Time left in the Island Life sale">
       <div class="bf-unit"><b data-u="d">0</b><span>Days</span></div>
@@ -1585,13 +1628,13 @@ html, body { overflow-x: hidden; }
 <span class="dep-tab-date">6–13 Nov 2026</span><span class="dep-tab-status">SOLD OUT</span>
 </button>
 <button aria-selected="true" class="dep-tab active" data-dep="apr27" role="tab" type="button">
-<span class="dep-tab-date">15–22 Apr 2027</span><span class="dep-tab-status">FEW SPOTS LEFT</span>
+<span class="dep-tab-date">15–22 Apr 2027</span><span class="dep-tab-status">1 SPOT LEFT!</span>
 </button>
 <button aria-selected="false" class="dep-tab" data-dep="may27" role="tab" type="button">
-<span class="dep-tab-date">6–13 May 2027</span><span class="dep-tab-status">1 SPOT LEFT!</span>
+<span class="dep-tab-date">6–13 May 2027</span><span class="dep-tab-status">FEW SPOTS LEFT</span>
 </button>
 <button aria-selected="false" class="dep-tab" data-dep="sep27" role="tab" type="button">
-<span class="dep-tab-date">9–16 Sep 2027</span><span class="dep-tab-status">FEW SPOTS LEFT</span>
+<span class="dep-tab-date">9–16 Sep 2027</span><span class="dep-tab-status">2 SPOTS LEFT!</span>
 </button>
 </div>
 
@@ -2065,7 +2108,7 @@ html, body { overflow-x: hidden; }
 <div class="deposit-bubble">‼️ FEW SPOTS LEFT ‼️</div>
 </div>
 <h2 class="section-title reveal">What's <em>Included</em></h2>
-<p class="section-subtitle reveal">8 Days · ON SALE FROM $649 USD · Lots of Inclusions</p>
+<p class="section-subtitle reveal">8 Days · $899 USD TOTAL · Lots of Inclusions</p>
 <div class="inclusions-wrapper">
 <div class="inclusion-block reveal">
 <div class="inclusion-heading"><span>✓</span> Included</div>
@@ -2140,10 +2183,10 @@ html, body { overflow-x: hidden; }
 <div class="combo-leg-meta">Private Liveaboard · Boutique Hotels · Vision Board Making by the Ocean · Wellness &amp; Growth Workshops</div>
 </div>
 </div>
-<div class="combo-price"><span class="combo-price-from">+</span>$1,299<span class="combo-price-usd">USD</span></div>
+<div class="combo-price"><span class="combo-price-from">+</span>$1,499<span class="combo-price-usd">USD</span></div>
 <div class="combo-note">for all 14 days · includes your Bali → Labuan Bajo flight + an extra hotel night in Bali + airport transfers, so getting there is all covered</div>
 <div class="combo-btns">
-<a class="combo-btn-primary" href="https://www.wetravel.com/trips/becoming-her-girls-trip-that-girl-experiences-9867630528?_wbc" rel="noopener" target="_blank">Book the Full Experience →</a>
+<button class="wtrvl-checkout_button combo-btn-primary" id="wt-btn-combo" data-env="https://www.wetravel.com" data-version="v0.4" data-uid="2374713" data-uuid="9867630528" href="https://www.wetravel.com/checkout_embed?uuid=9867630528">Book the Full Experience →</button>
 <a class="combo-btn-secondary" href="komodo.html" rel="noopener" target="_blank">See the Komodo Trip</a>
 </div>
 <div class="combo-how">Want the Full Experience? Book through the Komodo trip and add <strong>“Island Life Bali (+$699)”</strong> at checkout — 14 days full island experience, BEST VALUE: Bali -&gt; Komodo flight + extra connecting night in Bali + airport transfers included, at no additional costs.</div>
@@ -2324,16 +2367,47 @@ html, body { overflow-x: hidden; }
     <div class="reveal">
       <div class="founder-cards" data-dots="founderDots">
         <div class="founder-card"><div class="founder-name"><em>The Story Behind</em> That Girl Experiences</div><p class="founder-text">I started That Girl Experiences because I wanted the kind of girls trip I always wished existed: <strong>for ocean lovers &amp; adventurers, with a strong focus on friendships &amp; community, lifemaxxing together, wellness &amp; growth - one that's genuinely transformative.</strong> I'm on a mission to <strong>help women see the world and live their lives to the fullest while helping them become the best version of themselves.</strong> My vision is to build a supportive community of women who build each other up &amp; want to see each other succeed. Travel has always been a part of my life and I am a strong believer that special moments like travel and fulfilling your bucket-list dreams are better when it's shared with others.</p></div>
-        <div class="founder-card"><p class="founder-text">My story: <strong>I'm Indonesian — born, raised &amp; lived there for 16 years</strong> before moving to Sydney, Australia. I've been to Bali <strong>more than 12+ times</strong> - I know the best places, the local &amp; hidden spots, what to do and avoid, and I'll <strong>personally be hosting this trip </strong> from the start, helping &amp; guiding you every step of the way. My goal is to help foster deeper connections between the girls and to ensure that every single one of you is having the time of your lives and the best experience. </p></div>
+        <div class="founder-card"><p class="founder-text">My story: <strong>I'm Indonesian — born, raised &amp; lived there for 16 years</strong> before moving to Sydney, Australia. I've been to Bali <strong>more than 12+ times</strong> - I know the best places, the local &amp; hidden spots, what to do and avoid. My goal is to help foster deeper connections between the girls and to ensure that every single one of you is having the time of your lives and the best experience. </p></div>
         <div class="founder-card"><div class="founder-points">
 <div class="founder-point"><span>✓</span>Indonesian, born &amp; raised, super passionate about travel, helping others &amp; building a supportive female community </div>
 <div class="founder-point"><span>✓</span>I'm a Pisces, ocean &amp; marine animal lover, foodie, gym &amp; wellness girlie, massive girls' girl &amp; scuba diver. Travel changed my world and I want to help women do the same</div>
-<div class="founder-point"><span>✓</span>I truly care about providing you with the best experience on every trip &amp; I host this trip personally </div>
+<div class="founder-point"><span>✓</span>I truly care about providing you with the best experience on every trip</div>
 </div><a class="founder-ig" href="https://instagram.com/ggabrielamichelle" rel="noopener" target="_blank">📸 Follow me @ggabrielamichelle</a><div class="founder-sign">I can't wait to meet you, xx Gabs</div></div>
       </div>
       <div class="swipe-dots" id="founderDots"></div>
     </div>
   </div>
+
+<div class="cohost reveal" id="meet-lia">
+  <div class="cohost-divider"><span>Meet Your Co-Host</span></div>
+  <div class="cohost-wrap">
+    <div class="cohost-photo">
+      <div class="cohost-photo-img"><img src="lia.webp" alt="Lia, Bali local and That Girl Experiences co-host" width="900" height="1125" loading="lazy" decoding="async"/></div>
+      <div class="cohost-photo-tag"><strong>Lia</strong><span>Your Co-Host &amp; Bali Local</span></div>
+    </div>
+    <div class="cohost-card">
+      <div class="cohost-name">Meet <em>Lia</em></div>
+      <div class="cohost-sched">
+<div class="cohost-sched-title">Who’s Hosting Your Trip</div>
+<div class="cohost-row"><div class="cohost-when"><strong>April 2027</strong><span>15–22 Apr 2027</span></div><span class="cohost-chip duo">👯‍♀️ Gabs &amp; Lia Co-Host</span></div>
+<div class="cohost-row"><div class="cohost-when"><strong>May 2027</strong><span>6–13 May 2027</span></div><span class="cohost-chip duo">👯‍♀️ Gabs &amp; Lia Co-Host</span></div>
+<div class="cohost-row"><div class="cohost-when"><strong>September 2027</strong><span>9–16 Sep 2027</span></div><span class="cohost-chip solo">🌺 Lia, Your Host</span></div>
+      </div>
+      <p class="cohost-note">Gabs is not guaranteed to be on the trips after August 2027. Lia will be your main host for your ISLAND LIFE Bali Girls Trips and will look after you very well!</p>
+      <div class="cohost-intro">
+<p>Hey girls, I’m Lia! I’m a Bali local and your host for your ISLAND LIFE Bali Girls Trip and Becoming HER Komodo adventures.</p>
+<div class="cohost-more" id="liaMoreBali">
+<p>With a background in hospitality and a passion for travel, I love bringing people together and turning little moments into unforgettable memories.</p>
+<p>I can’t wait to show you the Bali I know and love, from hidden gems and breathtaking sunsets to authentic local experiences beyond the usual tourist trail.</p>
+<p>Think tropical escapes, spontaneous adventures, beautiful friendships and stories you’ll be telling long after the trip ends.</p>
+<p>Come as strangers, leave as friends. I’ll be here to make you feel at home every step of the way.</p>
+<div class="cohost-sign">See you in paradise! 🤍</div>
+</div>
+      </div>
+      <button class="cohost-toggle" type="button" aria-expanded="false" aria-controls="liaMoreBali">Read More ▾</button>
+    </div>
+  </div>
+</div>
 </section>
 
 <section class="ti-callout-wrap">
@@ -2381,7 +2455,7 @@ html, body { overflow-x: hidden; }
 <h2 class="section-title reveal">How Booking <em>Works</em></h2>
 <div class="bookflow-steps">
 <div class="bookflow-step reveal"><div class="bookflow-num">1</div><div><div class="bookflow-step-title">$50 USD Deposit</div><div class="bookflow-step-text">Click "Book Now" &amp; secure your spot with a small, $50 USD deposit through WeTravel's secure checkout. You'll instantly get a booking confirmation &amp; receipt via email that confirms your spot.</div></div></div>
-<div class="bookflow-step reveal"><div class="bookflow-num">2</div><div><div class="bookflow-step-title">I'll personally be your host</div><div class="bookflow-step-text">You'll hear from me directly, get added to our girls trip group chat so you can meet the other girls &amp; we'll send you all the info you need to know and packing list before you fly.</div></div></div>
+<div class="bookflow-step reveal"><div class="bookflow-num">2</div><div><div class="bookflow-step-title">You'll Hear From Me</div><div class="bookflow-step-text">You'll hear from me directly, get added to our girls trip group chat so you can meet the other girls &amp; we'll send you all the info you need to know and packing list before you fly.</div></div></div>
 <div class="bookflow-step reveal"><div class="bookflow-num">3</div><div><div class="bookflow-step-title">Pay in 4, interest-free</div><div class="bookflow-step-text">Pay the remaining in 4 interest-free instalments before departure, at no additional costs.</div></div></div>
 <div class="bookflow-step reveal"><div class="bookflow-num">4</div><div><div class="bookflow-step-title">Just pack your bags &amp; go!</div><div class="bookflow-step-text">We'll pick you up from the airport straight to our accommodation, meet the girls and take care of everything for you!</div></div></div>
 </div>
@@ -2401,7 +2475,7 @@ html, body { overflow-x: hidden; }
 </div>
 <div class="faq-item reveal">
 <div class="faq-question">How much is the trip all-in?<svg class="faq-arrow" fill="none" height="8" viewbox="0 0 14 8" width="14"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></div>
-<div class="faq-answer"><div class="faq-answer-text">The ISLAND LIFE Girls Trip is currently <strong>on sale from $649 USD</strong> ($649 USD if you come with a friend, $699 USD if you come solo) and includes everything in the itinerary and all the inclusions listed above. The deposit to secure your spot is $50 USD. You can pay the remainder in 4 payments/instalments at no additional costs before your trip departure via WeTravel.</div></div>
+<div class="faq-answer"><div class="faq-answer-text">The current price for the ISLAND LIFE Girls Trip is <strong>$899 USD total</strong> and includes everything in the itinerary and all the inclusions listed above. The deposit to secure your spot is $50 USD. You can pay the remainder in 4 payments/instalments at no additional costs before your trip departure via WeTravel.</div></div>
 </div>
 <div class="faq-item reveal">
 <div class="faq-question">Where do I fly into and fly out of?<svg class="faq-arrow" fill="none" height="8" viewbox="0 0 14 8" width="14"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></div>
@@ -2457,7 +2531,7 @@ html, body { overflow-x: hidden; }
 <aside class="trip-aside" aria-label="Book ISLAND LIFE Girls Trip">
   <div class="book-card">
     <div class="book-top"><span class="book-kicker">8 Days</span><span class="book-status" id="bookStatus"></span></div>
-    <div class="book-price">from $649 <span>USD total</span></div>
+    <div class="book-price">$899 <span>USD total</span></div>
     <div class="book-note">$50 USD Deposit · Pay in 4, interest-free</div>
     <div class="bf-chip" id="saleChip" hidden><strong>Sale Price</strong> · full price <s>$899</s><br>Ends in <span class="bf-mini">—</span></div>
     <div class="book-label">Departure</div>
@@ -2593,7 +2667,7 @@ html, body { overflow-x: hidden; }
 </footer>
 
 <div class="book-bar" id="bookBar">
-  <div class="book-bar-info"><span class="book-bar-top" id="bookBarTop"></span><span class="book-bar-price">from $649 <span>USD total</span></span></div>
+  <div class="book-bar-info"><span class="book-bar-top" id="bookBarTop"></span><span class="book-bar-price">$899 <span>USD total</span></span></div>
     <button class="wtrvl-checkout_button nav-cta" id="wt-btn-nav" data-env="https://www.wetravel.com" data-version="v0.4" data-uid="2374713" data-uuid="6779947278" href="https://www.wetravel.com/checkout_embed?uuid=6779947278">BOOK NOW</button>
 </div>
 <div class="moments-lb" id="momentsLb" role="dialog" aria-modal="true" aria-label="Trip photo viewer">
@@ -3098,14 +3172,14 @@ window.TGE_MOMENTS = [
 <script id="tge-sale-timer-js">
 /* ===== Island Life sale countdown: hero banner + booking card chip. Hides itself when the sale ends. ===== */
 (function () {
-  var SALE_END = new Date('2026-12-18T23:59:59+11:00').getTime();   // = Fri 18 Dec 2026, 11:59pm Sydney time
+  var SALE_END = new Date('2026-12-18T23:59:59-08:00').getTime();   // = Fri 18 Dec 2026, 11:59pm US Pacific time (7:59pm Sat 19 Dec Sydney)
   var banner = document.getElementById('saleBanner'), chip = document.getElementById('saleChip');
   if (!banner && !chip) return;
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   try {
     var local = new Date(SALE_END).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-    var sydney = Intl.DateTimeFormat().resolvedOptions().timeZone === 'Australia/Sydney';
-    if (!sydney) document.querySelectorAll('.sale-endtime').forEach(function (el) { el.textContent = ' (your time: ' + local + ')'; });
+    var pacific = Intl.DateTimeFormat().resolvedOptions().timeZone === 'America/Los_Angeles';
+    if (!pacific) document.querySelectorAll('.sale-endtime').forEach(function (el) { el.textContent = ' (your time: ' + local + ')'; });
   } catch (e) {}
   function tick() {
     var left = SALE_END - Date.now();
@@ -3225,5 +3299,16 @@ document.addEventListener('click', function (e) {
 }, true);
 </script>
 <script src="/tge-tracking.js?v=20261216" defer></script>
+<script>
+(function () {
+  document.querySelectorAll('.cohost-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.cohost'); var open = box.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Read Less ▴' : 'Read More ▾';
+    });
+  });
+})();
+</script>
 </body>
 </html>
