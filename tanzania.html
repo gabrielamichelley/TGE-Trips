@@ -564,7 +564,8 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
       d.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + slides.length);
       d.addEventListener('click', function () { go(i); }); dotsBox.appendChild(d); return d;
     });
-    function mark(i) { cur = i; dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); count.textContent = (i + 1) + ' / ' + slides.length; }
+    function warm(i) { [i - 1, i + 1, i + 2].forEach(function (k) { var sl = slides[(k + slides.length) % slides.length], im = sl && sl.querySelector('img'); if (im) im.loading = 'eager'; }); }
+    function mark(i) { cur = i; warm(i); dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); count.textContent = (i + 1) + ' / ' + slides.length; }
     function go(i) { i = (i + slides.length) % slides.length; track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); mark(i); }
     document.getElementById('rmPrev').addEventListener('click', function () { go(cur - 1); });
     document.getElementById('rmNext').addEventListener('click', function () { go(cur + 1); });
