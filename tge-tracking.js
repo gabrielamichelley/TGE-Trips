@@ -248,6 +248,73 @@
   });
   if (qs.fbclid) ss('tge_fbclid', '1');
 
+  /* ---------- One source per booking and lead (remembered 30 days in her browser) ----------
+     Every arrival from outside the site is sorted into ONE channel (Meta Ads, Google Ads,
+     ChatGPT Ads, Email, Social, Search, AI chat, Website link). Moving around the site, coming
+     back from WeTravel or typing the address in doesn't replace the channel she last came from.
+     Booking rule: the LAST AD SHE CLICKED in the past 30 days owns the booking, and only that ad
+     platform is told about it, so one booking is never claimed by two or three platforms.
+     No ad click in 30 days (email, Instagram, Google search, direct...) = no ad platform gets it.
+     Google Analytics always records every booking and lead with where she came from (came_from,
+     first_came_from, ad_platform), so there is one place to see the real source.
+     Set ONE_PLATFORM_PER_BOOKING to false to go back to telling every platform about every booking. */
+  var ONE_PLATFORM_PER_BOOKING = true;
+  var ATTR_DAYS = 30, DAY_MS = 86400000;
+  function lsJSON(k, v) {
+    if (v === undefined) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
+    ls(k, JSON.stringify(v));
+  }
+  function refHost() {
+    try {
+      var h = document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '') : '';
+      return /(^|\.)thatgirlexperiences\.com$|(^|\.)wetravel\.com$|(^|\.)tri\.ps$/.test(h) ? 'self' : h;
+    } catch (e) { return ''; }
+  }
+  function touchNow() {
+    var s = String(qs.utm_source || '').toLowerCase(), m = String(qs.utm_medium || '').toLowerCase(), c = qs.utm_campaign || '';
+    var paid = /^(paid|cpc|ppc|paid_?social|paidsocial|ads?|display)$/.test(m);
+    var h = refHost();
+    if (h === 'self' && !s && !qs.gclid && !qs.oppref) return null;   // moving around the site / back from WeTravel
+    if (qs.gclid || qs.gbraid || qs.wbraid || (/google/.test(s) && paid)) return { ch: 'Google Ads', ad: 'google', c: c };
+    if (/chatgpt_ads|openai/.test(s) || (/chatgpt/.test(s) && paid) || qs.oppref) return { ch: 'ChatGPT Ads', ad: 'chatgpt', c: c };
+    if (qs.ttclid || (/tiktok/.test(s) && paid)) return { ch: 'TikTok Ads', ad: 'tiktok', c: c };
+    if (paid && /^(fb|ig|an|th|msg|meta|facebook|instagram|threads|messenger)/.test(s)) return { ch: 'Meta Ads', ad: 'meta', c: c };
+    if (/e-?mail|newsletter/.test(m) || /^(sender|newsletter|email)$/.test(s)) return { ch: 'Email', c: c };
+    if (/social/.test(m) || /^(ig|fb|instagram|facebook|tiktok|threads|linktree|manychat)$/.test(s)) return { ch: 'Social (not ads)', c: s || h };
+    if (s || m) return { ch: (s || '?') + ' / ' + (m || '?'), c: c };
+    if (/instagram|facebook|fb\.|tiktok|threads|pinterest|many\.chat|linktr/.test(h)) return { ch: 'Social (not ads)', c: h };
+    if (/(^|\.)google\.|bing\.|yahoo\.|duckduckgo|ecosia|baidu|yandex/.test(h)) return { ch: 'Search (not ads)', c: h };
+    if (/chatgpt|openai|perplexity|gemini|claude\.ai|copilot/.test(h)) return { ch: 'AI chat (not ads)', c: h };
+    if (h && h !== 'self') return { ch: 'Website link', c: h };
+    return null;                                                    // typed in / bookmark: keep what we had
+  }
+  (function rememberTouch() {
+    var t = touchNow();
+    if (!t) return;
+    t.at = Date.now();
+    lsJSON('tge_touch_last', t);
+    if (!lsJSON('tge_touch_first')) lsJSON('tge_touch_first', t);
+    if (t.ad) lsJSON('tge_ad_last', t);
+  })();
+  function fresh(x) { return x && x.at && Date.now() - x.at < ATTR_DAYS * DAY_MS ? x : null; }
+  /* Where she came from, for reports (GA4 events, the lead sheet, Clarity) */
+  function attribution() {
+    var last = fresh(lsJSON('tge_touch_last')), first = lsJSON('tge_touch_first'), ad = fresh(lsJSON('tge_ad_last'));
+    return {
+      came_from: last ? last.ch : 'Direct',
+      first_came_from: first ? first.ch : (last ? last.ch : 'Direct'),
+      ad_platform: ad ? ad.ch : 'No ad click',
+      ad_campaign: ad ? String(ad.c || '').slice(0, 100) : '',
+      ad_click_days_ago: ad ? String(Math.floor((Date.now() - ad.at) / DAY_MS)) : ''
+    };
+  }
+  /* Should this ad platform be told about the booking? */
+  function owns(platform) {
+    if (!ONE_PLATFORM_PER_BOOKING) return true;
+    var ad = fresh(lsJSON('tge_ad_last'));
+    return !!ad && ad.ad === platform;
+  }
+
   var ua = navigator.userAgent || '';
   var inApp = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'facebook' : /TikTok|musical_ly|Bytedance/i.test(ua) ? 'tiktok' : 'no';
   var src = ss('tge_utm_source') || (document.referrer ? document.referrer.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : 'direct');
@@ -463,7 +530,7 @@
       fb('track', 'Lead', { content_name: d.trip_name || d.trip_title || (trip && trip.name), content_category: 'WeTravel inquiry' });
       tt('SubmitForm', ttData(trip && trip.id, d.trip_title || (trip && trip.name), 0));
       gads(GADS.leadLabel);
-      gev('generate_lead', { lead_source: 'WeTravel inquiry' });
+      gev('generate_lead', Object.assign({ lead_source: 'WeTravel inquiry' }, attribution()));
       ready.then(function () { oai('lead_created', { type: 'customer_action' }); });
       return;
     }
@@ -507,17 +574,22 @@
     cTag('booked', 'yes');
     cTag('booking_value', val + ' ' + cur);
     clarity('upgrade', 'booking_completed');
-    fb('track', 'Purchase', tripData({ content_ids: [tid], content_name: tname, value: val, currency: cur, num_items: Number(d.travelers || d.participants || d.quantity) || 1 }), { eventID: eid });
-    tt('CompletePayment', Object.assign(ttData(tid, tname, val, cur), { event_id: eid }));
-    gads(GADS.purchaseLabel, { value: val, currency: cur, transaction_id: eid });
-    gev('purchase', { transaction_id: eid, value: val, currency: cur, items: gItems(tid, tname, val) });
+    /* One booking = one ad platform: only the platform whose ad she last clicked (30 days) is told. */
+    var attr = attribution();
+    cTag('booking_came_from', attr.came_from);
+    cTag('booking_ad_platform', attr.ad_platform);
+    if (owns('meta')) fb('track', 'Purchase', tripData({ content_ids: [tid], content_name: tname, value: val, currency: cur, num_items: Number(d.travelers || d.participants || d.quantity) || 1 }), { eventID: eid });
+    if (owns('tiktok')) tt('CompletePayment', Object.assign(ttData(tid, tname, val, cur), { event_id: eid }));
+    if (owns('google')) gads(GADS.purchaseLabel, { value: val, currency: cur, transaction_id: eid });
+    /* Google Analytics records EVERY booking with its source (the one honest list). */
+    try { if (window.gtag) window.gtag('event', 'purchase', Object.assign({ send_to: owns('google') ? [GADS.id, GA4_ID] : [GA4_ID], transaction_id: eid, value: val, currency: cur, items: gItems(tid, tname, val) }, attr)); } catch (e) {}
     /* ChatGPT Ads: the booking (what the campaigns optimise for). Same event ID as Meta, so it can never count twice. */
     var oaiOrder = oaiContents(tid, tname, val, cur);
     if (oaiOrder.contents) oaiOrder.contents[0].quantity = Number(d.travelers || d.participants || d.quantity) || 1;
     if (oaiOrder.contents && oaiOrder.contents[0].amount) oaiOrder.contents[0].amount = Math.round(oaiOrder.contents[0].amount / oaiOrder.contents[0].quantity);
-    matched.then(function () { oai('order_created', oaiOrder, { event_id: eid }); relayOrder(eid, oaiOrder); });
-    ls('tge_last_purchase', JSON.stringify({ at: new Date().toISOString(), trip: tname, value: val, currency: cur, id: eid, meta: !!window.fbq, google: !!window.gtag }));
-    if (window.console) console.info('[TGE] Purchase sent to Meta + Google Ads + TikTok:', tname, val, cur, eid);
+    if (owns('chatgpt')) matched.then(function () { oai('order_created', oaiOrder, { event_id: eid }); relayOrder(eid, oaiOrder); });
+    ls('tge_last_purchase', JSON.stringify({ at: new Date().toISOString(), trip: tname, value: val, currency: cur, id: eid, came_from: attr.came_from, ad_platform: attr.ad_platform }));
+    if (window.console) console.info('[TGE] Booking:', tname, val, cur, eid, '| came from:', attr.came_from, '| ad credited:', attr.ad_platform);
   });
 
   /* ---------- ChatGPT Ads: every lead goes through window.tgeSendLead (tge-forms.js) ----------
@@ -539,6 +611,8 @@
         sid = get('_sid') || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
         set('_sid', sid);
         if (isLead) { var x = matchExtras(); for (var k in x) set(k, x[k]); }
+        /* where she came from, saved with the lead (lead sheet "All fields" column) */
+        var at = attribution(); for (var ak in at) if (at[ak]) set(ak, at[ak]);
       } catch (e) {}
       var p = orig.call(this, data, formId);
       Promise.resolve(p).then(function (r) {
@@ -578,7 +652,7 @@
     cTag('lead_form', f.getAttribute('action') ? f.getAttribute('action').split('/').pop() : (f.id || f.className || 'form'));
     cEvent('lead_form_submit');
     gads(GADS.leadLabel);
-    gev('generate_lead', { lead_source: 'website form', trip: trip ? trip.name : 'none' });
+    gev('generate_lead', Object.assign({ lead_source: 'website form', trip: trip ? trip.name : 'none' }, attribution()));
     clarity('upgrade', 'lead');
     log('identified', label);
   }, true);
