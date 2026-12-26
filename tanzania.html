@@ -335,7 +335,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   .ss-track::-webkit-scrollbar { display: none; }
   .ss-track:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
   .ss-slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: center; position: relative; aspect-ratio: 3 / 2; }
-  .ss-slide img { width: 100%; height: 100%; object-fit: contain; display: block; background: #1C2B2D; }
+  .ss-slide img { width: 100%; height: 100%; object-fit: cover; display: block; background: #1C2B2D; }
   .ss-slide figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .35rem .9rem; border-radius: 50px; background: rgba(28,43,45,.65); color: var(--white); font-size: .78rem; letter-spacing: .08em; }
   .ss-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.85); color: var(--text-dark); font-size: 1.8rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
   .ss-nav:hover { background: var(--white); }
@@ -516,20 +516,20 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   <p class="gallery-hint">Swipe to see more</p>
 </section>
 
-<!-- REAL MOMENTS SLIDESHOW (Gabs's own safari photos). To add a photo: copy one <figure class="ss-slide"> line below. -->
+<!-- REAL MOMENTS SLIDESHOW (Gabs's own safari photos). To add a photo: copy one <figure class="ss-slide"> line below. Photos fill the slide; object-position picks which part stays in view. -->
 <section class="rm-section" id="real-moments">
   <h2 class="section-title reveal">Real Moments From <em>Our Safari</em></h2>
   <div class="ss reveal" id="rmSlides" aria-roledescription="carousel" aria-label="Safari photos">
     <div class="ss-track" id="rmTrack" tabindex="0">
-      <figure class="ss-slide"><img src="tz-real-lions-kopje.webp" alt="Lions resting on a rocky kopje in the shade of a tree" loading="eager" decoding="async"><figcaption>Lions on a Kopje</figcaption></figure>
-      <figure class="ss-slide"><img src="tz-real-cheetahs.webp" alt="Two cheetahs walking across the green plains" loading="lazy" decoding="async"><figcaption>Two Cheetahs</figcaption></figure>
-      <figure class="ss-slide"><img src="tz-real-lioness-portrait.webp" alt="A lioness lying in the grass, looking at the camera" loading="lazy" decoding="async"><figcaption>Lioness Close-Up</figcaption></figure>
-      <figure class="ss-slide"><img src="tz-real-pride-yawn.webp" alt="A pride of lions napping in the long grass while one yawns" loading="lazy" decoding="async"><figcaption>Pride Nap Time</figcaption></figure>
-      <figure class="ss-slide"><img src="tz-real-giraffe.webp" alt="A rare pale albino giraffe browsing on a tree under a blue sky" loading="lazy" decoding="async"><figcaption>Albino Giraffe</figcaption></figure>
-      <figure class="ss-slide"><img src="tz-real-lioness-grass.webp" alt="A young lioness relaxing in the grass" loading="lazy" decoding="async"><figcaption>Young Lioness</figcaption></figure>
-      <figure class="ss-slide"><img src="tz-real-pride-nap.webp" alt="A pride of lions sleeping together in the green grass" loading="lazy" decoding="async"><figcaption>Lion Pride Siesta</figcaption></figure>
-      <figure class="ss-slide"><img src="tz-real-lioness-yawn.webp" alt="A lioness mid-yawn among the resting pride" loading="lazy" decoding="async"><figcaption>Big Yawn</figcaption></figure>
-      <figure class="ss-slide"><img src="tz-real-baboon.webp" alt="A baboon sitting in the grass" loading="lazy" decoding="async"><figcaption>Baboon</figcaption></figure>
+      <figure class="ss-slide"><img src="tz-real-lions-kopje-1400.webp" srcset="tz-real-lions-kopje-1400.webp 1400w, tz-real-lions-kopje.webp 2576w" sizes="(max-width: 560px) 190vw, 1000px" style="object-position: 50% 50%" alt="Lions resting on a rocky kopje in the shade of a tree" loading="eager" decoding="async"><figcaption>Lions on a Kopje</figcaption></figure>
+      <figure class="ss-slide"><img src="tz-real-cheetahs-1400.webp" srcset="tz-real-cheetahs-1400.webp 1400w, tz-real-cheetahs.webp 2576w" sizes="(max-width: 560px) 190vw, 1000px" style="object-position: 35% 50%" alt="Two cheetahs walking across the green plains" loading="lazy" decoding="async"><figcaption>Two Cheetahs</figcaption></figure>
+      <figure class="ss-slide"><img src="tz-real-lioness-portrait-1400.webp" srcset="tz-real-lioness-portrait-1400.webp 1400w, tz-real-lioness-portrait.webp 1596w" sizes="(max-width: 1000px) 100vw, 1000px" style="object-position: 50% 40%" alt="A lioness lying in the grass, looking at the camera" loading="lazy" decoding="async"><figcaption>Lioness Close-Up</figcaption></figure>
+      <figure class="ss-slide"><img src="tz-real-pride-yawn-1400.webp" srcset="tz-real-pride-yawn-1400.webp 1400w, tz-real-pride-yawn.webp 2576w" sizes="(max-width: 560px) 190vw, 1000px" style="object-position: 50% 50%" alt="A pride of lions napping in the long grass while one yawns" loading="lazy" decoding="async"><figcaption>Pride Nap Time</figcaption></figure>
+      <figure class="ss-slide"><img src="tz-real-giraffe-1400.webp" srcset="tz-real-giraffe-1400.webp 1400w, tz-real-giraffe.webp 2576w" sizes="(max-width: 560px) 190vw, 1000px" style="object-position: 32% 50%" alt="A rare pale albino giraffe browsing on a tree under a blue sky" loading="lazy" decoding="async"><figcaption>Albino Giraffe</figcaption></figure>
+      <figure class="ss-slide"><img src="tz-real-lioness-grass-1400.webp" srcset="tz-real-lioness-grass-1400.webp 1400w, tz-real-lioness-grass.webp 1717w" sizes="(max-width: 1000px) 100vw, 1000px" style="object-position: 50% 45%" alt="A young lioness relaxing in the grass" loading="lazy" decoding="async"><figcaption>Young Lioness</figcaption></figure>
+      <figure class="ss-slide"><img src="tz-real-pride-nap-1400.webp" srcset="tz-real-pride-nap-1400.webp 1400w, tz-real-pride-nap.webp 2576w" sizes="(max-width: 560px) 190vw, 1000px" style="object-position: 50% 50%" alt="A pride of lions sleeping together in the green grass" loading="lazy" decoding="async"><figcaption>Lion Pride Siesta</figcaption></figure>
+      <figure class="ss-slide"><img src="tz-real-lioness-yawn-1400.webp" srcset="tz-real-lioness-yawn-1400.webp 1400w, tz-real-lioness-yawn.webp 1717w" sizes="(max-width: 1000px) 100vw, 1000px" style="object-position: 50% 48%" alt="A lioness mid-yawn among the resting pride" loading="lazy" decoding="async"><figcaption>Big Yawn</figcaption></figure>
+      <figure class="ss-slide"><img src="tz-real-baboon-1400.webp" srcset="tz-real-baboon-1400.webp 1400w, tz-real-baboon.webp 1717w" sizes="(max-width: 1000px) 100vw, 1000px" style="object-position: 50% 50%" alt="A baboon sitting in the grass" loading="lazy" decoding="async"><figcaption>Baboon</figcaption></figure>
     </div>
     <button type="button" class="ss-nav ss-prev" id="rmPrev" aria-label="Previous photo">&#8249;</button>
     <button type="button" class="ss-nav ss-next" id="rmNext" aria-label="Next photo">&#8250;</button>
