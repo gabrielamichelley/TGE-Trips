@@ -217,6 +217,18 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   .stay-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; line-height: 1.2; margin-bottom: .2rem; }
   .stay-where { font-size: .82rem; color: var(--gold-deep); font-weight: 500; margin-bottom: .6rem; }
   .stay-card p { font-size: .88rem; color: var(--text-light); }
+  .stay-card.has-photo { padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s ease, box-shadow .3s ease; }
+  .stay-card.has-photo:hover { transform: translateY(-4px); box-shadow: 0 14px 38px rgba(28,43,45,.09); }
+  .stay-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
+  .stay-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .stay-card.has-photo:hover .stay-photo img { transform: scale(1.05); }
+  .stay-body { padding: 1.3rem 1.4rem 1.5rem; }
+  .stay-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+  .stay-chips span { font-size: .72rem; background: var(--cream-warm); color: var(--text-dark); border: 1px solid var(--sand); padding: .26rem .65rem; border-radius: 50px; }
+  .day-hl { margin-top: .7rem; padding: .45rem .8rem; border-left: 3px solid var(--gold); background: var(--cream-warm); border-radius: 0 10px 10px 0; font-size: .86rem; color: var(--text-dark); }
+  .day-hl b { color: var(--savanna); }
+  .hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: -.6rem 0 1.6rem; }
+  .hero-pills span { font-size: .78rem; letter-spacing: .06em; font-weight: 600; color: var(--white); background: rgba(28,43,45,.45); border: 1px solid rgba(232,213,163,.7); padding: .5rem 1.1rem; border-radius: 50px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
   .stay-note { max-width: 640px; margin: 1.6rem auto 0; text-align: center; font-size: .8rem; color: var(--text-light); }
   .gallery { display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .3rem 1.5rem 1rem; margin: 0 -1.5rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .gallery::-webkit-scrollbar { display: none; }
@@ -374,6 +386,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
     <div class="hero-tag">Women-Only Safari Girls Adventure in The Serengeti, Tanzania</div>
     <h1 class="hero-title">Wild &amp; Free<br><em>Tanzania Safari Adventure</em></h1>
     <p class="hero-sub">Tarangire + Central Serengeti + Ngorongoro Crater & Highlands + Lake Manyara + Big Five &amp; Big Cat Game Drives + Women-Only Safari Adventure</p>
+    <div class="hero-pills"><span>&#10003; Tick Off the Big Five With the Girls</span><span>&#10003; Girls-Only Safari Adventure</span></div>
     <div class="hero-details">
       <div><div class="hero-detail-value">6</div><div class="hero-detail-label">Days</div></div>
       <div class="hero-divider"></div>
@@ -474,7 +487,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
     </div>
     <div class="day reveal">
       <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>3</b></span><span class="day-title">Ngorongoro Conservation Area to the Central Serengeti</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1580145575237-75fec2a0320b?auto=format&fit=crop&w=1000&q=70" alt="A big herd of wildebeest on the savanna with safari vehicles nearby" loading="lazy"></div>Drive through the Ngorongoro Conservation Area, with views over the green highlands, rolling hills and traditional Maasai settlements, then out onto the endless plains of the Serengeti. Afternoon game drive in the Seronera area, famous for lions, leopards and cheetahs, with a picnic lunch on the way. Dinner at camp under the African sky.<div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Nakupenda Luxury Camp, Central Serengeti</div></div></div>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1580145575237-75fec2a0320b?auto=format&fit=crop&w=1000&q=70" alt="A big herd of wildebeest on the savanna with safari vehicles nearby" loading="lazy"></div>Drive through the Ngorongoro Conservation Area, with views over the green highlands, rolling hills and traditional Maasai settlements, then out onto the endless plains of the Serengeti. Afternoon game drive in the Seronera area, famous for lions, leopards and cheetahs, with a picnic lunch on the way. Dinner at camp under the African sky.<div class="day-hl"><b>Ngorongoro Highlands:</b> Scenic drive through the rim</div><div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Nakupenda Luxury Camp, Central Serengeti</div></div></div>
     </div>
     <div class="day reveal">
       <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>4</b></span><span class="day-title">A Full Day in the Central Serengeti</span><span class="day-chev">+</span></button>
@@ -482,7 +495,7 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
     </div>
     <div class="day reveal">
       <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>5</b></span><span class="day-title">Central Serengeti to the Ngorongoro Crater</span><span class="day-chev">+</span></button>
-      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1745885979468-44a855f8a5fa?auto=format&fit=crop&w=1000&q=70" alt="Wide view of a crater floor with a lake and mountains" loading="lazy"></div>An early breakfast, then we leave the Serengeti with picnic lunches packed and drive to the Ngorongoro Conservation Area. Drive 600 metres down into the Ngorongoro Crater, one of Africa's most extraordinary wildlife sanctuaries. Explore grasslands, acacia woodland, freshwater pools and a soda lake, looking for elephants, lions, buffalo, hippos, hyenas and the rare black rhino. Picnic lunch on the crater floor, then drive back up the crater walls to Mto wa Mbu.<div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Ikumbi Safari Lodge, Mto wa Mbu</div></div></div>
+      <div class="day-body"><div class="day-body-inner"><div class="day-photo"><img src="https://images.unsplash.com/photo-1745885979468-44a855f8a5fa?auto=format&fit=crop&w=1000&q=70" alt="Wide view of a crater floor with a lake and mountains" loading="lazy"></div>An early breakfast, then we leave the Serengeti with picnic lunches packed and drive to the Ngorongoro Conservation Area. Drive 600 metres down into the Ngorongoro Crater, one of Africa's most extraordinary wildlife sanctuaries. Explore grasslands, acacia woodland, freshwater pools and a soda lake, looking for elephants, lions, buffalo, hippos, hyenas and the rare black rhino. Picnic lunch on the crater floor, then drive back up the crater walls to Mto wa Mbu.<div class="day-hl"><b>Ngorongoro Crater:</b> descent into the crater floor and see the abundant wildlife inside the crater</div><div class="day-meta">Meals: Breakfast, Lunch, Dinner</div><div class="day-stay">Stay: Ikumbi Safari Lodge, Mto wa Mbu</div></div></div>
     </div>
     <div class="day reveal">
       <button class="day-head" type="button" aria-expanded="false"><span class="day-num">Day<b>6</b></span><span class="day-title">Lake Manyara National Park &amp; Farewell</span><span class="day-chev">+</span></button>
@@ -595,9 +608,9 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   <h2 class="section-title reveal">Where You'll <em>Stay</em></h2>
   <p class="section-intro reveal">Safari lodges and tented camps with proper beds, twin share with 2 girls per room.</p>
   <div class="stay-grid">
-    <div class="stay-card reveal"><div class="stay-nights">Night 1</div><h3>Njiro Legacy</h3><div class="stay-where">Arusha</div><p>Your first night in Arusha, with a welcome dinner together before the safari begins.</p></div>
-    <div class="stay-card reveal"><div class="stay-nights">Nights 2 &amp; 5</div><h3>Ikumbi Safari Lodge</h3><div class="stay-where">Mto wa Mbu</div><p>A safari lodge near Tarangire, Lake Manyara and the Ngorongoro Crater, for a good rest between big game drive days.</p></div>
-    <div class="stay-card reveal"><div class="stay-nights">Nights 3 &amp; 4</div><h3>Nakupenda Luxury Camp</h3><div class="stay-where">Central Serengeti</div><p>A tented luxury camp with real beds and private ensuite right in the middle of the Serengeti, so you fall asleep to the sounds of the wild.</p></div>
+    <div class="stay-card has-photo reveal"><div class="stay-photo"><img src="https://images.unsplash.com/photo-1624805539790-5baa0b8c66a0?auto=format&fit=crop&w=800&q=70" alt="Mt Meru at sunset, seen from Arusha" loading="lazy"></div><div class="stay-body"><div class="stay-nights">Night 1</div><h3>Njiro Legacy</h3><div class="stay-where">Arusha</div><p>Your first night in Arusha, with a welcome dinner together before the safari begins.</p><div class="stay-chips"><span>Arusha Base</span><span>Welcome Dinner</span><span>Twin Share</span></div></div></div>
+    <div class="stay-card has-photo reveal"><div class="stay-photo"><img src="tz-real-elephants-snack-1400.webp" alt="Elephants eating leaves from a bush in Tarangire, near Mto wa Mbu" loading="lazy"></div><div class="stay-body"><div class="stay-nights">Nights 2 &amp; 5</div><h3>Ikumbi Safari Lodge</h3><div class="stay-where">Mto wa Mbu</div><p>A safari lodge near Tarangire, Lake Manyara and the Ngorongoro Crater, for a good rest between big game drive days.</p><div class="stay-chips"><span>Safari Lodge</span><span>Breakfast, Lunch &amp; Dinner</span><span>Twin Share</span></div></div></div>
+    <div class="stay-card has-photo reveal"><div class="stay-photo"><img src="tz-real-lion-king-1400.webp" alt="A male lion lying on a track in the Central Serengeti" loading="lazy"></div><div class="stay-body"><div class="stay-nights">Nights 3 &amp; 4</div><h3>Nakupenda Luxury Camp</h3><div class="stay-where">Central Serengeti</div><p>A tented luxury camp with real beds and private ensuite right in the middle of the Serengeti, so you fall asleep to the sounds of the wild.</p><div class="stay-chips"><span>Luxury Tented Camp</span><span>Real Beds</span><span>Private Ensuite</span><span>Sleep Under the African Night Sky</span></div></div></div>
   </div>
   <p class="stay-note reveal">Accommodation may be subject to change.</p>
 </section>
@@ -614,6 +627,8 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
         <li>Experience sleeping under the African night sky</li>
         <li>Private, customised 4x4 Land Cruisers with pop-up roofs for Game Drives</li>
         <li>Comfy Window seats and good wildlife-viewing positions</li>
+        <li>Fridge in the 4x4 safari vehicle</li>
+        <li>Use of binoculars</li>
         <li>KIA → Arusha → Tarangire → Mto Wa Mbu → Central Serengeti → Ngorongoro Crater → Mto Wa Mbu → Lake Manyara → Arusha Airport</li>
         <li>Serengeti National Park Game Drive: lookout for lions, leopards, cheetahs, giraffes, zebras, wildebeest & buffaloes</li>
         <li>Full-day Central Serengeti Exploration</li>
@@ -628,13 +643,14 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
         <li>All national park &amp; conservation fees</li>
         <li>Ngorongoro Crater service &amp; descent fees</li>
         <li>Daily breakfast, lunch & dinner - including picnic lunches during game drives</li>
-        <li>Bottled drinking water on safari</li>
+        <li>Cold bottled drinking water &amp; electrolytes to keep you hydrated</li>
         <li>Transfers to & from Arusha</li>
         <li>Airport pick-up at Kilimanjaro &amp; drop-off at Arusha Airport</li>
          <li>Local transfers</li>
         <li>Government taxes &amp; levies</li>
         <li>A TGE host &amp; a small group, women only</li>
         <li>TGE Goodie Bag</li>
+        <li>Custom safari hat for you to keep</li>
         <li>The Full TGE Safari Guide Book to enhance your safari experience</li>
       </ul>
     </div>
