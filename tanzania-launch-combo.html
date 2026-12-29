@@ -197,6 +197,11 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
   .hero { background: #3A2340; }
   .hero-bg { position: absolute; inset: 0; z-index: 0; }
   .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
+  .hero-split { display: flex; }
+  .hero-split img { width: 50%; flex: 0 0 50%; }
+  .hero-split .hs-a { object-position: center 50%; }
+  .hero-split .hs-b { object-position: center 50%; margin-left: -8%; flex-basis: 58%; width: 58%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
+  @media (max-width: 760px) { .hero-split { flex-direction: column; } .hero-split img { width: 100%; height: 50%; flex: 0 0 50%; } .hero-split .hs-b { margin-left: 0; margin-top: -12%; flex-basis: 56%; height: 56%; width: 100%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%); } }
   .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,46,.55) 0%, rgba(58,35,64,.35) 40%, rgba(107,58,46,.55) 100%); }
   .hero::before { display: none; }
   .route { max-width: 980px; margin: -1rem auto 2.8rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem .5rem; font-size: .8rem; letter-spacing: .06em; color: var(--dusk); }
@@ -412,12 +417,12 @@ src="https://www.facebook.com/tr?id=1464656837954144&ev=PageView&noscript=1"
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1779925773020-8b6a4588c66b?auto=format&fit=crop&w=1800&q=70" alt="Giraffes and other wildlife together on the green Tanzanian savanna" fetchpriority="high"></div>
+  <div class="hero-bg hero-split"><img class="hs-a" src="tz-real-giraffes-1400.webp" alt="Giraffes among the acacia trees on safari" fetchpriority="high"><img class="hs-b" src="https://tembokiwengwaresort.com/wp-content/themes/tembo-beach-hotel/images/beach3.webp" alt="Palm trees and white sand on Kiwengwa Beach, Zanzibar" fetchpriority="high"></div>
   <div class="hero-content">
     <div class="hero-tag">Women-Only Safari Girls Adventure in The Serengeti, Tanzania</div>
     <h1 class="hero-title">Ultimate Tanzania<br><em class="hero-title-sub">Wild &amp; Free Safari Adventure + Luxe Zanzibar</em></h1>
     <p class="hero-sub">Tarangire + Central Serengeti + Ngorongoro Crater & Highlands + Lake Manyara + Big Five &amp; Big Cat Game Drives + Luxe Zanzibar Beach Days + Women-Only Safari Adventure</p>
-    <div class="hero-pills"><span>&#10003; Tick Off the Big Five With the Girls</span><span>&#10003; Girls-Only Safari Adventure</span></div>
+    <div class="hero-pills"><span>&#10003; Tick Off the Big Five With the Girls</span><span>&#10003; Girls Safari Adventure + Luxe Zanzibar Beaches</span></div>
     <div class="hero-details">
       <div><div class="hero-detail-value">10</div><div class="hero-detail-label">Days</div></div>
       <div class="hero-divider"></div>
