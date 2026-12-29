@@ -1233,7 +1233,7 @@ html, body { overflow-x: hidden; }
 <span class="trip-highlight-tag">𓆉 Manta Rays, Turtles &amp; Dolphins</span>
 <span class="trip-highlight-tag">👯‍♀️ 21-60, Affordable Maldives Retreat</span>
 </div>
-        <div class="trip-card-foot"><div class="trip-price-pill"><strong>FROM $1999 USD</strong> <span class="price-divider"></span> $199 Deposit <span class="price-divider">·</span> Pay the rest in 4</div><span class="trip-btn">View Trip &amp; Itinerary →</span></div>
+        <div class="trip-card-foot"><div class="trip-price-pill"><strong data-nys="reg">FROM $1999 USD</strong><strong data-nys="sale" hidden>NEW YEAR SALE · FROM $1,899 USD</strong> <span class="price-divider"></span> $199 Deposit <span class="price-divider">·</span> Pay the rest in 4</div><span class="trip-btn">View Trip &amp; Itinerary →</span></div>
       </div>
     </a>
     <a class="trip-card reveal" href="tanzania.html#waitlist" data-vibes="adventure" data-where="Tanzania" data-dates="">
@@ -2090,5 +2090,16 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <script src="/tge-tracking.js?v=20261226" defer></script>
+<style id="tge-ny-sale-css">[data-nys][hidden]{display:none !important}</style>
+<script id="tge-ny-sale-js">
+/* Maldives New Year Sale price on the Maldives card: shows only from 31 Dec 12am to 2 Jan 11:59pm Pacific, then goes back by itself */
+(function () {
+  var START = new Date('2026-12-31T00:00:00-08:00').getTime(), END = new Date('2027-01-02T23:59:00-08:00').getTime();
+  var prev = new URLSearchParams(location.search).get('nysale') === 'preview';
+  function apply() { var t = Date.now(), live = prev || (t >= START && t < END);
+    document.querySelectorAll('[data-nys]').forEach(function (el) { el.hidden = (el.getAttribute('data-nys') === 'sale') !== live; }); }
+  apply(); setInterval(apply, 30000);
+})();
+</script>
 </body>
 </html>
