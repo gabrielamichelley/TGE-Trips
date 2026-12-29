@@ -2092,9 +2092,9 @@ document.addEventListener('click', function (e) {
 <script src="/tge-tracking.js?v=20261226" defer></script>
 <style id="tge-ny-sale-css">[data-nys][hidden]{display:none !important}</style>
 <script id="tge-ny-sale-js">
-/* Maldives New Year Sale price on the Maldives card: shows only from 31 Dec 12am to 2 Jan 11:59pm Pacific, then goes back by itself */
+/* Maldives New Year Sale price on the Maldives card: shows only from 31 Dec 12am Sydney to 2 Jan 11:59pm Pacific, then goes back by itself */
 (function () {
-  var START = new Date('2026-12-31T00:00:00-08:00').getTime(), END = new Date('2027-01-02T23:59:00-08:00').getTime();
+  var START = new Date('2026-12-31T00:00:00+11:00').getTime(), END = new Date('2027-01-02T23:59:00-08:00').getTime();
   var prev = new URLSearchParams(location.search).get('nysale') === 'preview';
   function apply() { var t = Date.now(), live = prev || (t >= START && t < END);
     document.querySelectorAll('[data-nys]').forEach(function (el) { el.hidden = (el.getAttribute('data-nys') === 'sale') !== live; }); }

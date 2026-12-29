@@ -3126,7 +3126,7 @@ document.addEventListener('click', function (e) {
 <script id="tge-ny-sale-js">
 /* ===== Maldives New Year Sale toggle: sale prices + countdown show only between START and END, then the page goes back to normal by itself ===== */
 (function () {
-  var START = new Date('2026-12-31T00:00:00-08:00').getTime(); /* 31 Dec, 12am Pacific */
+  var START = new Date('2026-12-31T00:00:00+11:00').getTime(); /* 31 Dec, 12am Sydney */
   var END = new Date('2027-01-02T23:59:00-08:00').getTime();   /* 2 Jan, 11:59pm Pacific */
   var prev = new URLSearchParams(location.search).get('nysale') === 'preview'; /* ?nysale=preview shows the sale early, for checking only */
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
